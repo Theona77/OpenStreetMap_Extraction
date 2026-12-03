@@ -1,0 +1,45 @@
+{
+  "dibuat": "2026-12-03T08:48:25+00:00",
+  "snapshot_osm": "2026-12-03 08:46:37+00:00",
+  "sumber": [
+    "Disbudpar Kota Bandung (Open Data Kota Bandung)",
+    "© OpenStreetMap contributors (ODbL)"
+  ],
+  "kategori_final": [
+    "kopi_hybrid",
+    "kopi_utama"
+  ],
+  "jumlah": {
+    "total_kandidat": 1638,
+    "final": 699,
+    "duplikat_dibuang": 65,
+    "cek_manual": 218,
+    "per_sumber_final": {
+      "pemkot": 447,
+      "osm": 167,
+      "pemkot+osm": 85
+    },
+    "per_kategori_semua": {
+      "kopi_utama": 948,
+      "cafe_ambigu": 242,
+      "osm_cafe": 143,
+      "kopi_hybrid": 107,
+      "non_kopi": 94,
+      "teashop": 46,
+      "donut_bakery": 41,
+      "bubbletea": 17
+    },
+    "sumber_koordinat_semua": {
+      "osm": 460,
+      "geocode_bangunan": 349,
+      "geocode_jalan_pendek": 326,
+      "tanpa_koordinat(jalan)": 195,
+      "tanpa_koordinat(gagal)": 186,
+      "tanpa_koordinat(kelurahan)": 57,
+      "geocode_poi_dekat_alamat": 41,
+      "geocode_gedung": 10,
+      "geocode_poi": 8,
+      "tanpa_koordinat(kecamatan)": 6
+    }
+  }
+}
