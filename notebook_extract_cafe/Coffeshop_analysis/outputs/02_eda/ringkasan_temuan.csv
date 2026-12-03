@@ -1,0 +1,30 @@
+kelompok,indikator,nilai,satuan
+umum,jumlah titik,699,titik
+umum,luas Kota Bandung,167.58,km2
+umum,kepadatan rata-rata,4.17,titik/km2
+umum,titik di grup koordinat identik,212,titik
+kecamatan,% titik di 5 kecamatan terpadat,59.5,%
+kecamatan,% luas kota 5 kecamatan terpadat,15.0,%
+kecamatan,5 kecamatan terpadat,"Bandung Wetan, Sumur Bandung, Coblong, Lengkong, Sukajadi",-
+kecamatan,% titik di 5 kecamatan terbanyak,59.5,%
+ANN,R Clark-Evans,0.5477,-
+ANN,z,-22.879,-
+ANN,p_normal,7.52e-116,-
+ANN,p_mc,0.01,-
+ANN,interpretasi,mengelompok,-
+ANN,R Clark-Evans (koordinat unik),0.688,-
+ANN,p_mc (koordinat unik),0.01,-
+ANN,interpretasi (koordinat unik),mengelompok,-
+Ripley,rentang r pengelompokan signifikan,100–3000,m
+Ripley,r puncak L(r)-r,2800,m
+Ripley,L(r)-r pada puncak,1404.6,m
+Ripley,rentang r signifikan (koordinat unik),100–3000,m
+Ripley,r puncak (koordinat unik),2800,m
+jarak,median NN1,64.8,m
+jarak,P90 NN1,345.2,m
+jarak,median NN4,245.8,m
+jarak,P75 NN4,451.0,m
+jarak,P90 NN4,796.1,m
+jarak,P90 ketidakpastian geocode,117.5,m
+usulan,eps DBSCAN awal (median-P75 NN4),246–451,m
+usulan,bandwidth KDE awal,1400–3000,m
