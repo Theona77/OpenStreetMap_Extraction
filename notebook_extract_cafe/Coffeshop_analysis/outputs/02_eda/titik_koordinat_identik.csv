@@ -1,4 +1,4 @@
-grup,nama,alamat,kategori,sumber,sumber_koordinat,lon,lat,ukuran_grup
+group,nama,alamat,kategori,sumber,sumber_koordinat,lon,lat,group_size
 1,CODEART COFFEE,JL. IR. H. JUANDA NO.273A,kopi_utama,pemkot,geocode_bangunan,107.6195932,-6.8744145,9
 1,E-KOFFIE DAGO,JL. IR. H. JUANDA NO.438 A,kopi_utama,pemkot,geocode_bangunan,107.6195932,-6.8744145,9
 1,GARDEN COFFEE DAGO 109 / GMKI CABANG BANDUNG,"JL. IR. H. JUANDA NO.109, LB. SILIWANGI, KECAMATAN COBLONG, KOTA BANDUNG, JAWA BARAT 40132",kopi_utama,pemkot,geocode_bangunan,107.6195932,-6.8744145,9

@@ -1,4 +1,4 @@
-kecamatan,jumlah,luas_km2,kepadatan_per_km2,persen_dari_total,persen_geocode
+kecamatan,count,area_km2,density_per_km2,pct_of_total,pct_geocode
 Bandung Wetan,129,3.41,37.84,18.45,63.57
 Sumur Bandung,86,3.45,24.96,12.3,60.47
 Coblong,98,7.2,13.62,14.02,55.1

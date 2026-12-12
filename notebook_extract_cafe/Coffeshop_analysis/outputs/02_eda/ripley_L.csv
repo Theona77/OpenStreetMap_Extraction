@@ -1,4 +1,4 @@
-r,L_obs_minus_r,env_min,env_max,env_mean,L_unik_minus_r,env_unik_min,env_unik_max
+r,L_obs_minus_r,env_min,env_max,env_mean,L_unique_minus_r,env_unique_min,env_unique_max
 100,267.012,-20.368,14.542,-1.84,178.641,-28.373,18.42
 200,356.05,-18.893,12.752,-2.203,282.267,-25.527,20.382
 300,420.19,-24.94,15.077,-4.688,346.764,-26.313,15.485
