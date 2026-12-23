@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "v1"
+VERSION = "v2"
 DATA = ROOT / "data" / "final" / VERSION
 OUT = ROOT / "outputs"
 CRS_METER = 32748          # UTM zone 48S

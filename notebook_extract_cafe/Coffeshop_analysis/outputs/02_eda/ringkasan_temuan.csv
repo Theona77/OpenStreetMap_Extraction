@@ -1,30 +1,30 @@
 group,indicator,value,unit
-general,number of points,699,points
+general,number of points,381,points
 general,Bandung City area,167.58,km2
-general,mean density,4.17,points/km2
-general,points in identical-coordinate groups,212,points
-district,% of points in the 5 densest districts,59.5,%
+general,mean density,2.27,points/km2
+general,points in identical-coordinate groups,36,points
+district,% of points in the 5 densest districts,65.6,%
 district,% of city area in the 5 densest districts,15.0,%
 district,5 densest districts,"Bandung Wetan, Sumur Bandung, Coblong, Lengkong, Sukajadi",-
-district,% of points in the 5 districts with most points,59.5,%
-ANN,Clark-Evans R,0.5477,-
-ANN,z,-22.879,-
-ANN,p_normal,7.52e-116,-
+district,% of points in the 5 districts with most points,65.6,%
+ANN,Clark-Evans R,0.5148,-
+ANN,z,-18.118,-
+ANN,p_normal,2.29e-73,-
 ANN,p_mc,0.01,-
 ANN,interpretation,clustered,-
-ANN,Clark-Evans R (unique coordinates),0.688,-
+ANN,Clark-Evans R (unique coordinates),0.5469,-
 ANN,p_mc (unique coordinates),0.01,-
 ANN,interpretation (unique coordinates),clustered,-
 Ripley,r range of significant clustering,100–3000,m
 Ripley,peak r of L(r)-r,2800,m
-Ripley,L(r)-r at peak,1404.6,m
+Ripley,L(r)-r at peak,1639.9,m
 Ripley,significant r range (unique coordinates),100–3000,m
 Ripley,peak r (unique coordinates),2800,m
-distance,median NN1,64.8,m
-distance,P90 NN1,345.2,m
-distance,median NN4,245.8,m
-distance,P75 NN4,451.0,m
-distance,P90 NN4,796.1,m
-distance,P90 geocode uncertainty,117.5,m
-suggestion,starting DBSCAN eps (median-P75 NN4),246–451,m
+distance,median NN1,93.8,m
+distance,P90 NN1,388.4,m
+distance,median NN4,323.9,m
+distance,P75 NN4,566.3,m
+distance,P90 NN4,829.6,m
+distance,P90 geocode uncertainty,142.3,m
+suggestion,starting DBSCAN eps (median-P75 NN4),324–566,m
 suggestion,starting KDE bandwidth,1400–3000,m

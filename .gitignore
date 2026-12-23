@@ -9,3 +9,7 @@ __pycache__/
 *.pbf
 cafe_bandung.csv
 .DS_Store
+
+# osmnx download cache and local backups
+notebook_extract_cafe/Coffeshop_analysis/cache/
+notebook_extract_cafe/Coffeshop_analysis/data/backup_before_v2/
