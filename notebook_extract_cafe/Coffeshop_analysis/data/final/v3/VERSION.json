@@ -1,0 +1,28 @@
+{
+  "versi": "v3",
+  "dibekukan": "2026-12-23T14:56:01+00:00",
+  "snapshot_osm": "2026-12-03 08:46:37+00:00",
+  "n_titik": 503,
+  "kategori_final": [
+    "kopi_hybrid",
+    "kopi_utama"
+  ],
+  "presisi_ok": [
+    "bangunan",
+    "gedung",
+    "jalan_pendek",
+    "manual",
+    "nomor_tetangga",
+    "poi",
+    "poi_dekat_alamat"
+  ],
+  "catatan": "Geocode dihitung ulang dengan aturan lebih ketat: nomor rumah harus cocok (bangunan), panjang jalan <= 300 m (jalan_pendek).",
+  "sha256": {
+    "batas_kota_bandung.geojson": "54bfe055325fbd14",
+    "coffeeshop_bandung.csv": "885cb5f1ce2b0359",
+    "coffeeshop_bandung.geojson": "edd0ef7ff8aeaebd",
+    "coffeeshop_bandung_semua.csv": "0f0ac07f3fe05fa9",
+    "kecamatan_kota_bandung.geojson": "40ea94222cfdddb4",
+    "metadata.json": "bf6bf779772c9452"
+  }
+}

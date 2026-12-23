@@ -1,5 +1,5 @@
 {
-  "dibuat": "2026-12-23T08:23:01+00:00",
+  "dibuat": "2026-12-23T14:49:47+00:00",
   "snapshot_osm": "2026-12-03 08:46:37+00:00",
   "sumber": [
     "Disbudpar Kota Bandung (Open Data Kota Bandung)",
@@ -10,36 +10,37 @@
     "kopi_utama"
   ],
   "jumlah": {
-    "total_kandidat": 1642,
-    "final": 381,
-    "duplikat_dibuang": 30,
-    "cek_manual": 38,
+    "total_kandidat": 1633,
+    "final": 503,
+    "duplikat_dibuang": 53,
+    "cek_manual": 61,
     "per_sumber_final": {
-      "osm": 173,
-      "pemkot": 127,
-      "pemkot+osm": 81
+      "pemkot": 250,
+      "osm": 167,
+      "pemkot+osm": 86
     },
     "per_kategori_semua": {
-      "kopi_utama": 954,
-      "cafe_ambigu": 242,
-      "osm_cafe": 141,
-      "kopi_hybrid": 107,
+      "kopi_utama": 950,
+      "cafe_ambigu": 241,
+      "osm_cafe": 138,
+      "kopi_hybrid": 106,
       "non_kopi": 94,
       "teashop": 46,
       "donut_bakery": 41,
       "bubbletea": 17
     },
     "sumber_koordinat_semua": {
-      "tanpa_koordinat(jalan)": 605,
       "osm": 460,
-      "tanpa_koordinat(gagal)": 249,
-      "tanpa_koordinat(kelurahan)": 101,
-      "geocode_jalan_pendek": 82,
-      "geocode_bangunan": 77,
-      "geocode_poi_dekat_alamat": 36,
+      "tanpa_koordinat(jalan)": 442,
+      "geocode_nomor_tetangga": 205,
+      "tanpa_koordinat(gagal)": 202,
+      "geocode_bangunan": 81,
+      "tanpa_koordinat(kelurahan)": 80,
+      "geocode_jalan_pendek": 78,
+      "geocode_poi_dekat_alamat": 57,
       "geocode_gedung": 15,
-      "tanpa_koordinat(kecamatan)": 10,
-      "geocode_poi": 7
+      "geocode_poi": 7,
+      "tanpa_koordinat(kecamatan)": 6
     }
   }
 }
