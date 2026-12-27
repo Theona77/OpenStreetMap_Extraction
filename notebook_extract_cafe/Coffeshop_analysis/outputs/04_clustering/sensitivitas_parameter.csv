@@ -1,0 +1,10 @@
+,nilai
+kmeans_ari_antar_seed_mean,0.9970087098214032
+kmeans_ari_antar_seed_min,0.9888216615851115
+hdbscan_ari_parameter_tetangga_median,1.0
+hdbscan_ari_parameter_tetangga_min,-0.03214810459603154
+hdbscan_pct_pasangan_ari_kurang_05,8.333333333333332
+hdbscan_n_cluster_min,0.0
+hdbscan_n_cluster_max,71.0
+hdbscan_noise_min_pct,0.037341299477222645
+hdbscan_noise_max_pct,100.0
