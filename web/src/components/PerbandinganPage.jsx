@@ -9,10 +9,12 @@ const METRIK = [
   ["silhouette_noise_ikut", "Silhouette (noise ikut dihitung)", 1, 3],
   ["davies_bouldin", "Davies-Bouldin", -1, 3],
   ["calinski_harabasz", "Calinski-Harabasz", 1, 1],
-  ["z_spasial", "Koherensi spasial (z)", 1, 1],
+  ["tetangga_sama_label", "Sel bertetangga berlabel sama", 0, 3],
+  ["koherensi_null", "…pada derau acak dihaluskan 400 m (pembanding)", 0, 3],
+  ["z_spasial", "Koherensi spasial (z terhadap derau halus)", 1, 1],
   ["ARI_mean", "Stabilitas bootstrap (ARI)", 1, 3],
-  ["AUC_holdout", "AUC hold-out 5-fold", 1, 3],
-  ["AUC_temporal", "AUC validasi temporal", 1, 3],
+  ["AUC_holdout", "AUC hold-out 5-fold (kawasan komersial)", 1, 3],
+  ["AUC_temporal", "AUC validasi temporal (kawasan komersial)", 1, 3],
   ["lift_temporal", "Lift coffee shop baru di kawasan potensial+kompetitif", 1, 2],
 ];
 
@@ -43,7 +45,9 @@ export default function PerbandinganPage({ meta }) {
       <p className="catatan">
         Metrik internal HDBSCAN dihitung tanpa sel noise (praktik umum), ditambah versi "noise ikut dihitung" sebagai pembanding jujur.
         Varian <i>HDBSCAN + noise→terdekat</i> memberi setiap sel noise label cluster dari sel non-noise terdekat di ruang fitur.
-        AUC: 0,5 = setara tebakan acak, 1 = sempurna. Nilai terbaik per baris ditebalkan.
+        AUC: 0,5 = setara tebakan acak, 1 = sempurna. AUC mengukur apakah cluster mengenali tempat coffee shop berada
+        (kawasan komersial), <b>bukan</b> bukti peluang. Koherensi spasial HDBSCAN tidak menghitung pasangan sel noise.
+        Nilai terbaik per baris ditebalkan.
       </p>
       <table className="data">
         <thead><tr><th>Metrik</th>{ev.map((r) => <th key={r.algoritma}>{r.algoritma}</th>)}</tr></thead>
@@ -78,8 +82,31 @@ export default function PerbandinganPage({ meta }) {
         </tbody>
       </table>
 
+      {meta.baseline_auc && (
+        <>
+          <h3>Baseline tanpa clustering</h3>
+          <p className="catatan">Sel langsung diurutkan menurut satu fitur. Kalau baseline setara atau lebih tinggi, clustering tidak menambah kemampuan mengenali lokasi coffee shop; AUC hanya dipakai untuk membandingkan algoritma.</p>
+          <table className="data kecil">
+            <thead><tr><th>Baseline</th><th>AUC hold-out</th><th>AUC temporal</th></tr></thead>
+            <tbody>
+              {meta.baseline_auc.map((b) => (
+                <tr key={b.baseline}><td>{b.baseline}</td><td className="angka">{fmt(b.AUC_holdout, 3)}</td>
+                  <td className="angka">{fmt(b.AUC_temporal, 3)} <span className="abu kecil-font">IK95% {fmt(b.AUC_temporal_ci_lo, 3)}–{fmt(b.AUC_temporal_ci_hi, 3)}</span></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+
       <h2>Pemilihan k untuk K-Means</h2>
-      <p className="catatan">Aturan: silhouette tertinggi pada k = 3–8 (k = 2 tidak cukup untuk tiga jenis kawasan). Terpilih k = {kTerpilih}.</p>
+      <p className="catatan">Aturan: silhouette tertinggi pada k = 3–8. Terpilih k = {kTerpilih}.</p>
+      {meta.profil_k2 && (
+        <p className="catatan">
+          k = 2 memiliki silhouette tertinggi tetapi hanya memisahkan {meta.profil_k2.map((p) =>
+            `${p.kelompok} (${fmt(p.n_sel)} sel, median kepadatan coffee shop ${fmt(p.kde_supply, 1)}/km², kantor terdekat ${fmt(p.dist_office)} m)`).join(" dan ")}.
+          Kawasan potensial dan kompetitif sama-sama berada di pusat ramai, jadi k = 2 tidak bisa membedakannya.
+        </p>
+      )}
       <table className="data kecil">
         <thead><tr><th>k</th><th>Inertia</th><th>Silhouette</th><th>DBI</th><th>CH</th><th>Cluster terkecil (sel)</th><th>ARI bootstrap</th></tr></thead>
         <tbody>
@@ -128,6 +155,9 @@ export default function PerbandinganPage({ meta }) {
           <tr><td>K-Means: ARI antar-10 random seed (rata-rata / minimum)</td><td className="angka">{fmt(sens.kmeans_ari_antar_seed_mean, 3)} / {fmt(sens.kmeans_ari_antar_seed_min, 3)}</td></tr>
           <tr><td>HDBSCAN: ARI antar-min_cluster_size berurutan (median / minimum)</td><td className="angka">{fmt(sens.hdbscan_ari_parameter_tetangga_median, 3)} / {fmt(sens.hdbscan_ari_parameter_tetangga_min, 3)}</td></tr>
           <tr><td>HDBSCAN: pasangan parameter berurutan dengan ARI &lt; 0,5</td><td className="angka">{fmt(sens.hdbscan_pct_pasangan_ari_kurang_05, 1)}%</td></tr>
+          {Object.entries(sens).filter(([k]) => k.endsWith("_ari_tanpa_penduduk")).map(([k, v]) => (
+            <tr key={k}><td>K-Means k = {k.match(/k(\d+)_/)[1]}: ARI dengan vs tanpa kepadatan penduduk</td><td className="angka">{fmt(v, 3)}</td></tr>
+          ))}
         </tbody>
       </table>
 

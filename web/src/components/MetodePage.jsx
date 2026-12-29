@@ -26,7 +26,8 @@ export default function MetodePage({ meta, kecStat }) {
       <table className="data">
         <tbody>
           {Object.entries(meta.sumber).map(([k, v]) => <tr key={k}><td>{k.replace("_", " ")}</td><td>{v}</td></tr>)}
-          <tr><td>jumlah POI keramaian (dalam kota)</td><td>{Object.entries(meta.jumlah.poi).map(([k, v]) => `${k} ${v}`).join(" · ")}</td></tr>
+          <tr><td>jumlah POI keramaian (dalam kota)</td><td>{Object.entries(meta.jumlah.poi).map(([k, v]) => `${k} ${v}`).join(" · ")}
+            {meta.jumlah.poi_mentah ? ` (${fmt(meta.jumlah.poi_mentah)} mentah → ${fmt(meta.jumlah.poi_setelah_digabung)} setelah duplikat nama + kategori ≤ 300 m digabung)` : ""}</td></tr>
           <tr><td>coffee shop di dalam sel grid</td><td>{fmt(meta.jumlah.coffee_shop_di_grid)} dari {fmt(meta.jumlah.coffee_shop)}</td></tr>
         </tbody>
       </table>
@@ -44,6 +45,9 @@ export default function MetodePage({ meta, kecStat }) {
       <p className="catatan">
         Indeks pendukung = rata-rata z-score {Object.entries(p.f_pendukung).map(([k, s]) => (s < 0 ? `−${k}` : k)).join(", ")} (jarak diberi tanda minus: makin dekat makin mendukung).
         Indeks kompetisi = z-score {p.f_kompetisi}. Skor peluang = indeks pendukung − indeks kompetisi.
+        Kepadatan penduduk tidak masuk indeks pendukung karena nilainya per kecamatan
+        {meta.dominasi_top50 ? ` (kalau dimasukkan, ${meta.dominasi_top50.dengan_penduduk["Bojongloa Kaler"] ?? 0} dari 50 sel teratas berada di Bojongloa Kaler)` : ""};
+        penduduk tetap bisa dipilih sebagai target pasar &quot;warga sekitar&quot; di halaman Analisis.
       </p>
 
       <h2>Fitur model ({p.fitur.length} fitur)</h2>
@@ -96,7 +100,8 @@ export default function MetodePage({ meta, kecStat }) {
       <h2>Keterbatasan</h2>
       <ul>
         <li>Hanya {fmt(meta.jumlah.coffee_shop)} coffee shop berkoordinat cukup tepat yang dihitung sebagai kompetitor; toko yang koordinatnya belum bisa dipastikan belum masuk, jadi kepadatan kompetitor bisa lebih rendah dari kenyataan.</li>
-        <li>Kepadatan penduduk tersedia per kecamatan, sehingga semua sel dalam satu kecamatan memiliki nilai yang sama (batas kecamatan terlihat pada peta cluster).</li>
+        <li>Kepadatan penduduk tersedia per kecamatan, sehingga semua sel dalam satu kecamatan memiliki nilai yang sama (batas kecamatan terlihat pada peta cluster). Karena itu penduduk tidak dipakai di indeks pendukung.</li>
+        <li>Uji AUC menunjukkan kawasan mencerminkan lokasi komersial yang sudah ada; uji ini bukan bukti bahwa kawasan potensial pasti menguntungkan.</li>
         <li>Coffee shop di luar batas kota tidak dihitung → sel di tepi kota tampak lebih sepi kompetitor.</li>
         <li>Kelengkapan data OSM (kantor, sekolah) bervariasi antar kawasan; semua POI keramaian diberi bobot sama.</li>
         <li>Rekomendasi menunjukkan kecocokan karakter kawasan, bukan jaminan profit (harga sewa, daya beli, dan lalu lintas pejalan kaki tidak tersedia).</li>

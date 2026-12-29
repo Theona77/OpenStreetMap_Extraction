@@ -12,7 +12,7 @@ BB-10,Peta · radius rekomendasi,BVA batas bawah,"Radius minimum 0,5 km","Geser 
 BB-11,Peta · radius rekomendasi,BVA batas atas,Radius maksimum 5 km,Geser radius ke 5 km,"Tepat 5 rekomendasi, semuanya ≤ 5 km, urut skor peluang menurun",Berhasil,BB-11.png
 BB-12,Peta · rekomendasi,EP valid,Memilih salah satu rekomendasi,Klik rekomendasi pertama,Titik terpilih pindah ke sel rekomendasi (URL ?titik= berubah),Berhasil,BB-12.png
 BB-13,Peta · filter kecamatan,EP valid,Filter satu kecamatan,Pilih kecamatan Coblong,Total sel di legenda = jumlah sel Coblong di data,Berhasil,BB-13.png
-BB-14,Peta · lapisan,EP valid,Menampilkan lapisan fasilitas,Centang Stasiun kereta dan Kampus,"Checkbox aktif, label menampilkan jumlah POI sesuai data (stasiun 8, kampus 108)",Berhasil,BB-14.png
+BB-14,Peta · lapisan,EP valid,Menampilkan lapisan fasilitas,Centang Stasiun kereta dan Kampus,"Checkbox aktif, label menampilkan jumlah POI sesuai data fasilitas.json (stasiun 8, kampus 106 setelah duplikat digabung)",Berhasil,BB-14.png
 BB-15,Peta · panel,EP valid,Menutup panel detail,Klik × pada panel,Panel kembali ke ringkasan cluster K-Means,Berhasil,BB-15.png
 BB-16,Analisis · peringkat,EP valid,Peringkat 30 kecamatan,Buka tab Analisis & Laporan,Tabel berisi 30 kecamatan dengan peringkat 1–30,Berhasil,BB-16.png
 BB-17,Analisis · target pasar,EP valid,Target hanya mahasiswa,"Bobot Mahasiswa = 3, target lain = 0",Urutan 5 teratas sama dengan hasil rumus skor kecamatan dari data,Berhasil,BB-17.png

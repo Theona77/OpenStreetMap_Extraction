@@ -12,7 +12,7 @@ const META = baca("meta.json");
 const KEC = baca("kecamatan_stat.json").kecamatan;
 
 const PUSAT = { lat: -6.9175, lon: 107.6191 };
-const BOBOT_AWAL = { dekat_kampus: 2, dekat_kantor: 2, dekat_mall: 1, kde_demand: 1, population_density: 1 };
+const BOBOT_AWAL = { dekat_kampus: 2, dekat_kantor: 2, dekat_mall: 1, kde_demand: 1, population_density: 0 };
 
 function jarakM(lat1, lon1, lat2, lon2) {
   const R = 6371000, r = Math.PI / 180;
@@ -204,7 +204,7 @@ test(judul("BB-14"), async ({ page }) => {
   await expect(kampus.locator("input")).toBeChecked();
   await expect(stasiun).toContainText(`(${n.stasiun})`);
   await expect(kampus).toContainText(`(${n.kampus})`);
-  expect([n.stasiun, n.kampus]).toEqual([8, 108]);
+  expect(n.stasiun + n.kampus).toBe(FAS.filter((f) => ["stasiun", "kampus"].includes(f.kategori)).length);
 });
 
 test(judul("BB-15"), async ({ page }) => {

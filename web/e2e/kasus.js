@@ -29,7 +29,7 @@ export const KASUS = {
   "BB-13": { fitur: "Peta · filter kecamatan", teknik: "EP valid", skenario: "Filter satu kecamatan",
     langkah: "Pilih kecamatan Coblong", harapan: "Total sel di legenda = jumlah sel Coblong di data" },
   "BB-14": { fitur: "Peta · lapisan", teknik: "EP valid", skenario: "Menampilkan lapisan fasilitas",
-    langkah: "Centang Stasiun kereta dan Kampus", harapan: "Checkbox aktif, label menampilkan jumlah POI sesuai data (stasiun 8, kampus 108)" },
+    langkah: "Centang Stasiun kereta dan Kampus", harapan: "Checkbox aktif, label menampilkan jumlah POI sesuai data fasilitas.json (stasiun 8, kampus 106 setelah duplikat digabung)" },
   "BB-15": { fitur: "Peta · panel", teknik: "EP valid", skenario: "Menutup panel detail",
     langkah: "Klik × pada panel", harapan: "Panel kembali ke ringkasan cluster K-Means" },
   "BB-16": { fitur: "Analisis · peringkat", teknik: "EP valid", skenario: "Peringkat 30 kecamatan",

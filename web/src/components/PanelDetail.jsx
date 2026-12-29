@@ -17,7 +17,7 @@ export default function PanelDetail({ titik, alg, radius, data, onPilihSel, onTu
     return (
       <aside className="detail">
         <h2>Ringkasan {ALGORITMA[alg]}</h2>
-        <p className="catatan">Tipe kawasan ditentukan per cluster dari indeks pendukung (keramaian POI, kedekatan ke kampus/kantor/mall, kepadatan penduduk) dan indeks kompetisi (kepadatan coffee shop).</p>
+        <p className="catatan">Tipe kawasan ditentukan per cluster dari indeks pendukung (keramaian POI dan kedekatan ke kampus/kantor/mall) dan indeks kompetisi (kepadatan coffee shop).</p>
         {prof.map((p) => (
           <div className="kartu" key={p.cluster} style={{ borderLeftColor: KELAS[p.kelas].warna }}>
             <b>{KELAS[p.kelas].label}</b> <span className="abu">· cluster {p.cluster}</span>

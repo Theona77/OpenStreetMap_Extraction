@@ -55,7 +55,7 @@ export const TOLERANSI = {
 };
 
 export const PREFERENSI_AWAL = {
-  bobot: { dekat_kampus: 2, dekat_kantor: 2, dekat_mall: 1, kde_demand: 1, population_density: 1 },
+  bobot: { dekat_kampus: 2, dekat_kantor: 2, dekat_mall: 1, kde_demand: 1, population_density: 0 }, // penduduk per kecamatan: opsional
   toleransi: "sedang",
   segmen: "pasar",       // "pasar" (ikuti harga kecamatan) | 1 | 2 | 3 | 4
   tipe: "kedai",

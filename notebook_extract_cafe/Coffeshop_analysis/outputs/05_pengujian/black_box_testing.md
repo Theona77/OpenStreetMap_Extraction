@@ -1,6 +1,6 @@
 # Hasil pengujian black box
 
-Dijalankan 27-12-2026 17:47 oleh `05_pengujian_website.ipynb` (Playwright 1.66.1, Node v24.21.0, Chrome headless).
+Dijalankan 29-12-2026 22:50 oleh `05_pengujian_website.ipynb` (Playwright 1.66.1, Node v24.21.0, Chrome headless).
 
 **40 dari 40 kasus berhasil.**
 
@@ -19,7 +19,7 @@ Dijalankan 27-12-2026 17:47 oleh `05_pengujian_website.ipynb` (Playwright 1.66.1
 | BB-11 | Peta · radius rekomendasi | BVA batas atas | Radius maksimum 5 km | Geser radius ke 5 km | Tepat 5 rekomendasi, semuanya ≤ 5 km, urut skor peluang menurun | Berhasil | BB-11.png |
 | BB-12 | Peta · rekomendasi | EP valid | Memilih salah satu rekomendasi | Klik rekomendasi pertama | Titik terpilih pindah ke sel rekomendasi (URL ?titik= berubah) | Berhasil | BB-12.png |
 | BB-13 | Peta · filter kecamatan | EP valid | Filter satu kecamatan | Pilih kecamatan Coblong | Total sel di legenda = jumlah sel Coblong di data | Berhasil | BB-13.png |
-| BB-14 | Peta · lapisan | EP valid | Menampilkan lapisan fasilitas | Centang Stasiun kereta dan Kampus | Checkbox aktif, label menampilkan jumlah POI sesuai data (stasiun 8, kampus 108) | Berhasil | BB-14.png |
+| BB-14 | Peta · lapisan | EP valid | Menampilkan lapisan fasilitas | Centang Stasiun kereta dan Kampus | Checkbox aktif, label menampilkan jumlah POI sesuai data fasilitas.json (stasiun 8, kampus 106 setelah duplikat digabung) | Berhasil | BB-14.png |
 | BB-15 | Peta · panel | EP valid | Menutup panel detail | Klik × pada panel | Panel kembali ke ringkasan cluster K-Means | Berhasil | BB-15.png |
 | BB-16 | Analisis · peringkat | EP valid | Peringkat 30 kecamatan | Buka tab Analisis & Laporan | Tabel berisi 30 kecamatan dengan peringkat 1–30 | Berhasil | BB-16.png |
 | BB-17 | Analisis · target pasar | EP valid | Target hanya mahasiswa | Bobot Mahasiswa = 3, target lain = 0 | Urutan 5 teratas sama dengan hasil rumus skor kecamatan dari data | Berhasil | BB-17.png |
@@ -68,26 +68,26 @@ Dijalankan 27-12-2026 17:47 oleh `05_pengujian_website.ipynb` (Playwright 1.66.1
 
 | No | file | kelompok | uji | status | durasi_ms |
 |---|---|---|---|---|---|
-| 1 | bisnis.test.js | skorKecamatan | kampus tinggi menang kalau target mahasiswa | Berhasil | 0.68 |
-| 2 | bisnis.test.js | skorKecamatan | toleransi rendah menghukum kompetisi, toleransi tinggi tidak | Berhasil | 0.11 |
+| 1 | bisnis.test.js | skorKecamatan | kampus tinggi menang kalau target mahasiswa | Berhasil | 0.6 |
+| 2 | bisnis.test.js | skorKecamatan | toleransi rendah menghukum kompetisi, toleransi tinggi tidak | Berhasil | 0.09 |
 | 3 | bisnis.test.js | skorKecamatan | porsi kawasan potensial menambah skor 0,5 × porsi | Berhasil | 0.06 |
-| 4 | bisnis.test.js | skorKecamatan | peringkat berurutan 1..n | Berhasil | 0.28 |
-| 5 | bisnis.test.js | estimasi | rumus revenue, laba, modal sesuai asumsi | Berhasil | 0.1 |
-| 6 | bisnis.test.js | estimasi | memakai harga pasar kecamatan bila ≥ 3 outlet GoFood | Berhasil | 0.05 |
+| 4 | bisnis.test.js | skorKecamatan | peringkat berurutan 1..n | Berhasil | 0.27 |
+| 5 | bisnis.test.js | estimasi | rumus revenue, laba, modal sesuai asumsi | Berhasil | 0.09 |
+| 6 | bisnis.test.js | estimasi | memakai harga pasar kecamatan bila ≥ 3 outlet GoFood | Berhasil | 0.06 |
 | 7 | bisnis.test.js | estimasi | jatuh ke median kota bila data kecamatan < 3 outlet | Berhasil | 0.05 |
 | 8 | bisnis.test.js | estimasi | BEP null bila laba bersih ≤ 0 | Berhasil | 0.07 |
 | 9 | bisnis.test.js | estimasi | sewa isian pengguna menggantikan asumsi | Berhasil | 0.05 |
-| 10 | bisnis.test.js | rapikanPref | membuang kunci bobot versi lama sehingga tidak mengencerkan skor | Berhasil | 0.11 |
+| 10 | bisnis.test.js | rapikanPref | membuang kunci bobot versi lama sehingga tidak mengencerkan skor | Berhasil | 0.1 |
 | 11 | bisnis.test.js | rapikanPref | kunci lama yang terlanjur ada di pref diabaikan skorKecamatan | Berhasil | 0.04 |
 | 12 | bisnis.test.js | rapikanPref | nilai tidak valid dikembalikan ke default | Berhasil | 0.08 |
 | 13 | bisnis.test.js | rapikanPref | null → preferensi awal | Berhasil | 0.03 |
-| 14 | lib.test.js | jarakM | 0 untuk titik yang sama | Berhasil | 0.39 |
+| 14 | lib.test.js | jarakM | 0 untuk titik yang sama | Berhasil | 0.41 |
 | 15 | lib.test.js | jarakM | 0,01° lintang ≈ 1.112 m | Berhasil | 0.08 |
 | 16 | lib.test.js | selTerdekat | mengembalikan sel terdekat | Berhasil | 0.06 |
 | 17 | lib.test.js | selTerdekat | null jika di luar kota (lebih dari 250 m) | Berhasil | 0.05 |
-| 18 | lib.test.js | rekomendasi | hanya kelas potensial, dalam radius, urut skor | Berhasil | 0.23 |
+| 18 | lib.test.js | rekomendasi | hanya kelas potensial, dalam radius, urut skor | Berhasil | 0.25 |
 | 19 | lib.test.js | rekomendasi | kosong jika tidak ada sel potensial | Berhasil | 0.05 |
-| 20 | lib.test.js | rekomendasi | membatasi jumlah hasil | Berhasil | 0.27 |
+| 20 | lib.test.js | rekomendasi | membatasi jumlah hasil | Berhasil | 0.28 |
 | 21 | lib.test.js | kuantil & persentil | batas kuantil 5 kelas | Berhasil | 0.08 |
 | 22 | lib.test.js | kuantil & persentil | kelas terendah & tertinggi | Berhasil | 0.06 |
 | 23 | lib.test.js | kuantil & persentil | persentil | Berhasil | 0.05 |

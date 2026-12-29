@@ -128,7 +128,7 @@ export default function Laporan({ data, pref, ranking, konteks, aiAktif, onTutup
             <li>Kota dibagi menjadi {data.meta.jumlah.sel} sel bujur sangkar 250 m × 250 m. Setiap sel memiliki {data.meta.parameter.fitur.length} fitur: kepadatan coffee shop dan POI keramaian (KDE), jarak ke kampus, mall, dan kantor terdekat (KNN), serta kepadatan penduduk kecamatan.</li>
             <li>Algoritma utama hasil uji: {data.meta.keputusan.algoritma_utama} (lihat halaman K-Means vs HDBSCAN).</li>
             <li>Sel dikelompokkan dengan {alg}; tiap cluster dilabeli {Object.values(KELAS).slice(0, 3).map((k) => k.label.toLowerCase()).join(", ")}.</li>
-            {ev && <li>Keandalan {alg}: stabilitas ARI {fmt(ev.ARI_mean, 2)}, AUC hold-out {fmt(ev.AUC_holdout, 2)}, AUC validasi temporal {fmt(ev.AUC_temporal, 2)} (0,5 = acak, 1 = sempurna).</li>}
+            {ev && <li>Keandalan {alg}: stabilitas ARI {fmt(ev.ARI_mean, 2)}; AUC hold-out {fmt(ev.AUC_holdout, 2)} dan AUC temporal {fmt(ev.AUC_temporal, 2)} (0,5 = acak, 1 = sempurna). AUC menunjukkan kawasan mengenali lokasi komersial yang sudah ada, bukan jaminan peluang.</li>}
             <li>Data: {Object.values(data.meta.sumber).join("; ")}{data.kecStat?.sumber_harga ? `; harga: ${data.kecStat.sumber_harga}` : ""}.</li>
           </ul>
           <h3>Keterbatasan</h3>
