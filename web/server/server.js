@@ -6,14 +6,12 @@ import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SYSTEM_PROMPT } from "./prompt.js";
+import { tanyaGemini, MODEL } from "./gemini.js";
 
 const PORT = Number(process.env.PORT || 8787);
 const API_KEY = process.env.GEMINI_API_KEY || "";
-const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../dist");
 const MAKS_BODY = 300_000; // byte
-const MAKS_PESAN = 20;      // riwayat percakapan yang dikirim ke model
 
 const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
   ".geojson": "application/geo+json", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
@@ -31,34 +29,6 @@ async function bacaBody(req) {
     potong.push(c);
   }
   return JSON.parse(Buffer.concat(potong).toString("utf-8") || "{}");
-}
-
-async function tanyaGemini(pesan, konteks) {
-  const contents = pesan.slice(-MAKS_PESAN).map((p) => ({
-    role: p.role === "assistant" ? "model" : "user",
-    parts: [{ text: String(p.text).slice(0, 8000) }],
-  }));
-  // konteks data disisipkan di awal giliran pengguna terakhir
-  const akhir = contents[contents.length - 1];
-  akhir.parts.unshift({ text: `KONTEKS DATA (JSON, hasil sistem; gunakan hanya angka dari sini):\n${JSON.stringify(konteks ?? {})}\n\nPERTANYAAN:` });
-
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-      contents,
-      generationConfig: { temperature: 0.3, maxOutputTokens: 4096 },
-    }),
-  });
-  const js = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    const msg = js?.error?.message || `HTTP ${r.status}`;
-    throw Object.assign(new Error(`Gemini: ${msg}`), { code: r.status === 429 ? 429 : 502 });
-  }
-  const teks = js?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
-  if (!teks) throw Object.assign(new Error(`Gemini tidak memberi jawaban (${js?.candidates?.[0]?.finishReason || "tanpa alasan"})`), { code: 502 });
-  return teks;
 }
 
 async function sajikanStatis(req, res) {
@@ -89,7 +59,7 @@ http.createServer(async (req, res) => {
       if (!API_KEY) return kirimJson(res, 503, { error: "GEMINI_API_KEY belum diisi di web/.env" });
       const { pesan, konteks } = await bacaBody(req);
       if (!Array.isArray(pesan) || !pesan.length) return kirimJson(res, 400, { error: "pesan kosong" });
-      const jawaban = await tanyaGemini(pesan, konteks);
+      const jawaban = await tanyaGemini(pesan, konteks, API_KEY);
       return kirimJson(res, 200, { jawaban, model: MODEL });
     }
     if (req.url.startsWith("/api/")) return kirimJson(res, 404, { error: "tidak ditemukan" });
