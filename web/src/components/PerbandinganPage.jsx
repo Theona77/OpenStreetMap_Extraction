@@ -15,7 +15,7 @@ const METRIK = [
   ["ARI_mean", "Stabilitas bootstrap (ARI)", 1, 3],
   ["AUC_holdout", "AUC hold-out 5-fold (kawasan komersial)", 1, 3],
   ["AUC_temporal", "AUC validasi temporal (kawasan komersial)", 1, 3],
-  ["lift_temporal", "Lift coffee shop baru di kawasan potensial+kompetitif", 1, 2],
+  ["lift_temporal", "Lift coffee shop baru di kawasan peluang + jenuh", 1, 2],
 ];
 
 function terbaik(nilai, arah) {
@@ -70,7 +70,7 @@ export default function PerbandinganPage({ meta }) {
             );
           })}
           <tr>
-            <td>Coffee shop baru (2023–2024) di kawasan potensial + kompetitif</td>
+            <td>Coffee shop baru (2023–2024) di kawasan peluang + kawasan jenuh</td>
             {ev.map((r) => (
               <td key={r.algoritma} className="angka">{fmt(r.pct_baru_di_potensial_kompetitif, 1)}% <span className="abu">(luas {fmt(r.pct_luas_potensial_kompetitif, 1)}%)</span></td>
             ))}
@@ -104,7 +104,7 @@ export default function PerbandinganPage({ meta }) {
         <p className="catatan">
           k = 2 memiliki silhouette tertinggi tetapi hanya memisahkan {meta.profil_k2.map((p) =>
             `${p.kelompok} (${fmt(p.n_sel)} sel, median kepadatan coffee shop ${fmt(p.kde_supply, 1)}/km², kantor terdekat ${fmt(p.dist_office)} m)`).join(" dan ")}.
-          Kawasan potensial dan kompetitif sama-sama berada di pusat ramai, jadi k = 2 tidak bisa membedakannya.
+          Kawasan peluang dan kawasan jenuh sama-sama berada di pusat ramai, jadi k = 2 tidak bisa membedakannya.
         </p>
       )}
       <table className="data kecil">

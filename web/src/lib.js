@@ -1,9 +1,10 @@
 // Logika murni (tanpa React/Leaflet) supaya bisa diuji dengan `npm test`.
 
 export const KELAS = {
-  potensial: { label: "Kawasan potensial", warna: "#1a9850" },
-  kompetitif: { label: "Kawasan kompetitif", warna: "#d73027" },
-  rendah: { label: "Kawasan potensi rendah", warna: "#bdbdbd" },
+  // kunci = kode di data (notebook 04); label = nama yang ditampilkan
+  potensial: { label: "Kawasan peluang", warna: "#1a9850" },
+  kompetitif: { label: "Kawasan jenuh / persaingan tinggi", warna: "#d73027" },
+  rendah: { label: "Kawasan belum berkembang", warna: "#bdbdbd" },
   noise: { label: "Tidak terklasifikasi (noise)", warna: "#ffffff" },
 };
 
@@ -35,6 +36,10 @@ export const FASILITAS = {
 
 const PALET_CLUSTER = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02", "#a6761d", "#666666"];
 export const warnaCluster = (c) => (c === -1 ? "#ffffff" : PALET_CLUSTER[c % PALET_CLUSTER.length]);
+
+// Skor peluang per sel (indeks pendukung − indeks kompetisi): palet divergen dengan 0 sebagai titik tengah
+export const BATAS_SKOR = [-0.5, 0, 0.5, 1];
+export const PALET_SKOR = ["#a50026", "#f46d43", "#fee08b", "#a6d96a", "#1a9850"];
 
 // Palet sekuensial 5 kelas (YlOrRd)
 export const PALET_SEKUENSIAL = ["#ffffb2", "#fecc5c", "#fd8d3c", "#f03b20", "#bd0026"];

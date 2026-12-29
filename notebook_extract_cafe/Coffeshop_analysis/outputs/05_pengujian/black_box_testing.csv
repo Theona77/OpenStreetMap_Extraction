@@ -39,3 +39,5 @@ BB-37,Navigasi,EP valid,Tautan langsung ke laporan,Buka /#laporan,Laporan langsu
 BB-38,API server,EP valid,Status server,GET /api/status,"200, ok = true, punya_api_key = false",Berhasil,respons HTTP
 BB-39,API server,EP tidak valid,Endpoint tidak dikenal,GET /api/tidak-ada,404 JSON,Berhasil,respons HTTP
 BB-40,API server · keamanan,EP tidak valid,Path traversal,"GET /%2e%2e/server/prompt.js, /..%2fserver%2fprompt.js, /%2e%2e%2f.env","Isi file di luar folder dist (kode server, .env) tidak pernah dikirim; server membalas 403/404 atau halaman utama",Berhasil,respons HTTP
+BB-41,Peta · skor peluang per sel,EP valid,Mode warna Skor peluang per sel,Pilih radio Skor peluang per sel,"Legenda 5 kelas skor (batas −0,5; 0; 0,5; 1) dengan jumlah sel per kelas sama dengan grid.geojson",Berhasil,BB-41.png
+BB-42,Peta · rekomendasi utama,EP valid,50 sel skor peluang tertinggi,"Buka /, lihat penanda ★ dan daftar rekomendasi utama, klik peringkat 1","50 penanda ★ = 50 sel skor tertinggi di data; daftar 10 teratas; klik membuka detail sel dengan lencana ""Rekomendasi utama #1""",Berhasil,BB-42.png

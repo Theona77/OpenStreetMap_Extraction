@@ -82,6 +82,10 @@ export const KASUS = {
     langkah: "GET /api/tidak-ada", harapan: "404 JSON" },
   "BB-40": { fitur: "API server · keamanan", teknik: "EP tidak valid", skenario: "Path traversal",
     langkah: "GET /%2e%2e/server/prompt.js, /..%2fserver%2fprompt.js, /%2e%2e%2f.env", harapan: "Isi file di luar folder dist (kode server, .env) tidak pernah dikirim; server membalas 403/404 atau halaman utama" },
+  "BB-41": { fitur: "Peta · skor peluang per sel", teknik: "EP valid", skenario: "Mode warna Skor peluang per sel",
+    langkah: "Pilih radio Skor peluang per sel", harapan: "Legenda 5 kelas skor (batas −0,5; 0; 0,5; 1) dengan jumlah sel per kelas sama dengan grid.geojson" },
+  "BB-42": { fitur: "Peta · rekomendasi utama", teknik: "EP valid", skenario: "50 sel skor peluang tertinggi",
+    langkah: "Buka /, lihat penanda ★ dan daftar rekomendasi utama, klik peringkat 1", harapan: "50 penanda ★ = 50 sel skor tertinggi di data; daftar 10 teratas; klik membuka detail sel dengan lencana \"Rekomendasi utama #1\"" },
 };
 
 export const judul = (id) => `${id} ${KASUS[id].skenario}`;

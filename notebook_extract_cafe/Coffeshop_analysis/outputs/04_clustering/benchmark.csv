@@ -1,8 +1,8 @@
 tahap,detik,puncak_memori_mb
-1 muat data,1.88,3.2
-3 pemilihan k K-Means,8.49,58.0
-4 grid search HDBSCAN,35.25,61.7
-7a evaluasi + stabilitas,6.8,57.9
-7b validasi eksternal,9.36,2.6
-7c baseline AUC,5.32,2.4
-9 simpan & ekspor,0.53,7.0
+1 muat data,2.13,3.2
+3 pemilihan k K-Means,8.95,58.0
+4 grid search HDBSCAN,35.99,61.7
+7a evaluasi + stabilitas,6.92,57.9
+7b validasi eksternal,9.73,2.7
+7c baseline AUC,5.4,2.5
+9 simpan & ekspor,0.58,7.4

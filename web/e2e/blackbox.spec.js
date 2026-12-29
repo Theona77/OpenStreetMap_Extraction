@@ -94,7 +94,7 @@ test(judul("BB-02"), async ({ page }) => {
 test(judul("BB-03"), async ({ page }) => {
   await page.goto("/");
   const n = hitung(GRID, (s) => s.kelas_km);
-  for (const [kelas, label] of [["potensial", "Kawasan potensial"], ["kompetitif", "Kawasan kompetitif"], ["rendah", "Kawasan potensi rendah"]]) {
+  for (const [kelas, label] of [["potensial", "Kawasan peluang"], ["kompetitif", "Kawasan jenuh / persaingan tinggi"], ["rendah", "Kawasan belum berkembang"]]) {
     await expect(page.locator(".legenda", { hasText: label })).toContainText(`${label}: ${n[kelas].toLocaleString("id-ID")} sel`);
   }
 });
@@ -121,7 +121,8 @@ test(judul("BB-06"), async ({ page }) => {
   await expect(pilih.locator("option")).toHaveCount(7);
   await pilih.selectOption("dist_campus");
   await expect(seksi(page, "Legenda").locator(".catatan")).toContainText("Jarak ke kampus terdekat (m)");
-  await expect(seksi(page, "Legenda").locator(".legenda")).toHaveCount(5);
+  // hanya baris kelas warna (berkotak); baris ★ rekomendasi utama tidak dihitung
+  await expect(seksi(page, "Legenda").locator(".legenda", { has: page.locator(".kotak") })).toHaveCount(5);
 });
 
 test(judul("BB-07"), async ({ page }) => {
@@ -423,6 +424,36 @@ test(judul("BB-36"), async ({ page }) => {
 test(judul("BB-37"), async ({ page }) => {
   await page.goto("/#laporan");
   await expect(page.locator(".laporan-cetak h1")).toHaveText("Laporan Rekomendasi Lokasi Coffee Shop");
+});
+
+// ------------------------------------------------------------------ skor per sel & rekomendasi utama
+// batas kelas skor (sama dengan BATAS_SKOR di lib.js); nilai tepat di batas masuk kelas bawah
+const BATAS_SKOR = [-0.5, 0, 0.5, 1];
+const kelasSkor = (v) => BATAS_SKOR.filter((b) => v > b).length;
+
+test(judul("BB-41"), async ({ page }) => {
+  await page.goto("/");
+  await page.getByLabel("Skor peluang per sel").check();
+  const leg = seksi(page, "Legenda").locator(".legenda", { has: page.locator(".kotak") });
+  await expect(leg).toHaveCount(5);
+  const n = hitung(GRID, (s) => kelasSkor(s.skor_peluang));
+  for (let i = 0; i < 5; i++) await expect(leg.nth(i)).toContainText(`${(n[i] ?? 0).toLocaleString("id-ID")} sel`);
+  // sel bagus tetap terlihat di luar kawasan peluang: kelas skor tertinggi juga ada di cluster lain
+  expect(GRID.some((s) => kelasSkor(s.skor_peluang) >= 3 && s.kelas_km !== "potensial")).toBe(true);
+});
+
+test(judul("BB-42"), async ({ page }) => {
+  const harapan = [...GRID].sort((a, b) => b.skor_peluang - a.skor_peluang).slice(0, 50);
+  const utama = GRID.filter((s) => s.peringkat_peluang).sort((a, b) => a.peringkat_peluang - b.peringkat_peluang);
+  expect(utama.map((s) => s.id)).toEqual(harapan.map((s) => s.id));
+  await page.goto("/");
+  await expect(page.locator(".leaflet-marker-icon.bintang-ikon")).toHaveCount(50);
+  const daftar = page.locator(".rek-utama ol.rek li");
+  await expect(daftar).toHaveCount(10);
+  await expect(daftar.first()).toContainText(`Kec. ${utama[0].kecamatan}`);
+  await daftar.first().click();
+  await expect(page.locator(".lencana.utama")).toContainText("Rekomendasi utama #1");
+  await expect(page).toHaveURL(new RegExp(`titik=${utama[0].lat.toFixed(5)}`));
 });
 
 // ------------------------------------------------------------------ API

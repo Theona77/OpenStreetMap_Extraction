@@ -1,6 +1,6 @@
 // Uji unit (white box) untuk logika rekomendasi: `npm test`
 import { describe, it, expect } from "vitest";
-import { jarakM, selTerdekat, rekomendasi, batasKuantil, kelasKuantil, persentil, kTerdekat } from "./lib.js";
+import { jarakM, selTerdekat, rekomendasi, batasKuantil, kelasKuantil, persentil, kTerdekat, BATAS_SKOR, PALET_SKOR } from "./lib.js";
 
 const sel = [
   { id: 1, lat: -6.9, lon: 107.6, kelas_km: "potensial", skor_peluang: 0.5 },
@@ -37,6 +37,14 @@ describe("kuantil & persentil", () => {
     expect(kelasKuantil(10, b)).toBe(4);
   });
   it("persentil", () => expect(persentil(5, v)).toBe(50));
+  it("kelas skor peluang: nilai tepat di batas masuk kelas bawah", () => {
+    expect(PALET_SKOR).toHaveLength(BATAS_SKOR.length + 1);
+    expect(kelasKuantil(-0.51, BATAS_SKOR)).toBe(0);
+    expect(kelasKuantil(-0.01, BATAS_SKOR)).toBe(1);
+    expect(kelasKuantil(0, BATAS_SKOR)).toBe(1);
+    expect(kelasKuantil(0.01, BATAS_SKOR)).toBe(2);
+    expect(kelasKuantil(2.4, BATAS_SKOR)).toBe(4);
+  });
 });
 
 describe("kTerdekat", () => {

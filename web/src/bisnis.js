@@ -109,7 +109,7 @@ export function alasan(k, s, pref) {
     .map(([f]) => [f, k.z[f] ?? 0]).sort((a, b) => b[1] - a[1]);
   const kuat = top.filter(([, z]) => z > 0.3).slice(0, 2).map(([f]) => TARGET_PASAR[f].split(" (")[0].toLowerCase());
   if (kuat.length) out.push(`kuat untuk ${kuat.join(" & ")}`);
-  if (s.porsiPotensial >= 0.4) out.push(`${Math.round(100 * s.porsiPotensial)}% wilayahnya kawasan potensial`);
+  if (s.porsiPotensial >= 0.4) out.push(`${Math.round(100 * s.porsiPotensial)}% wilayahnya kawasan peluang`);
   if (s.kompetisi > 0.7) out.push(`kompetisi tinggi (${k.n_coffee_shop} coffee shop)`);
   else if (s.kompetisi < -0.3) out.push(`kompetisi rendah (${k.n_coffee_shop} coffee shop)`);
   if (s.permintaan < 0) out.push("faktor pendukung di bawah rata-rata kota");

@@ -14,6 +14,7 @@ export default function PanelDetail({ titik, alg, radius, data, onPilihSel, onTu
 
   if (!titik) {
     const prof = meta.profil[ALGORITMA[alg]];
+    const utama = sel.filter((x) => x.peringkat_peluang).sort((x, y) => x.peringkat_peluang - y.peringkat_peluang);
     return (
       <aside className="detail">
         <h2>Ringkasan {ALGORITMA[alg]}</h2>
@@ -27,7 +28,23 @@ export default function PanelDetail({ titik, alg, radius, data, onPilihSel, onTu
           </div>
         ))}
         {!prof.some((p) => p.kelas === "potensial") && (
-          <p className="peringatan">{ALGORITMA[alg]} tidak menghasilkan cluster yang lolos syarat kawasan potensial, jadi daftar rekomendasi akan kosong. Gunakan K-Means untuk rekomendasi.</p>
+          <p className="peringatan">{ALGORITMA[alg]} tidak menghasilkan cluster yang lolos syarat kawasan peluang, jadi daftar rekomendasi akan kosong. Gunakan K-Means untuk rekomendasi.</p>
+        )}
+        {utama.length > 0 && (
+          <section className="rek-utama">
+            <h3>Rekomendasi utama · {utama.length} sel skor peluang tertinggi</h3>
+            <p className="catatan">
+              Diurutkan dari skor peluang per sel, tidak bergantung pada label cluster. Ditandai bintang ★ di peta. 10 teratas:
+            </p>
+            <ol className="rek">
+              {utama.slice(0, 10).map((r) => (
+                <li key={r.id} onClick={() => onPilihSel(r)}>
+                  <b>Kec. {r.kecamatan}</b> · skor {fmt(r.skor_peluang, 2)}
+                  <div className="abu">{KELAS[r[`kelas_${alg}`]].label} · coffee shop terdekat {fmt(r.dist_coffee)} m</div>
+                </li>
+              ))}
+            </ol>
+          </section>
         )}
       </aside>
     );
@@ -56,6 +73,9 @@ export default function PanelDetail({ titik, alg, radius, data, onPilihSel, onTu
       <div className="lencana" style={{ background: KELAS[kelas].warna, color: kelas === "rendah" || kelas === "noise" ? "#222" : "#fff" }}>
         {KELAS[kelas].label}
       </div>
+      {s.peringkat_peluang && (
+        <div className="lencana utama">★ Rekomendasi utama #{s.peringkat_peluang} dari {meta.top_peluang?.n ?? 50} sel skor tertinggi</div>
+      )}
       <div className="abu">{ALGORITMA[alg]} cluster {s[`cluster_${alg}`]} · sel grid #{s.id} (250 × 250 m)</div>
       <div className="abu">Hasil algoritma lain ({ALGORITMA[alg === "km" ? "hdb" : "km"]}): {KELAS[s[`kelas_${alg === "km" ? "hdb" : "km"}`]].label}</div>
 
@@ -65,9 +85,9 @@ export default function PanelDetail({ titik, alg, radius, data, onPilihSel, onTu
         <div><span>Skor peluang</span><b>{fmt(s.skor_peluang, 2)}</b><small>persentil {persentil(s.skor_peluang, terurut.skor_peluang)}</small></div>
       </div>
 
-      <h3>Rekomendasi kawasan potensial dalam {fmt(radius / 1000, 1)} km</h3>
+      <h3>Rekomendasi kawasan peluang dalam {fmt(radius / 1000, 1)} km</h3>
       {rek.length === 0 ? (
-        <p className="catatan">Tidak ada sel kawasan potensial ({ALGORITMA[alg]}) dalam radius ini. Perbesar radius atau ganti algoritma.</p>
+        <p className="catatan">Tidak ada sel kawasan peluang ({ALGORITMA[alg]}) dalam radius ini. Perbesar radius atau ganti algoritma.</p>
       ) : (
         <ol className="rek">
           {rek.map((r) => (

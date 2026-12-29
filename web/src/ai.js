@@ -55,7 +55,7 @@ export function buatKonteks({ pref, ranking, meta, kecStat, lokasi }) {
         algoritma: r.algoritma, silhouette: bulat(r.silhouette, 3), noise_pct: bulat(r.noise_pct, 1),
         stabilitas_ARI: bulat(r.ARI_mean, 3), AUC_holdout: bulat(r.AUC_holdout, 3), AUC_temporal: bulat(r.AUC_temporal, 3) })),
       sumber_harga: kecStat?.sumber_harga ?? "belum ada data harga GoFood",
-      rumus_skor_kecamatan: "permintaan (rata-rata berbobot z-score fitur pendukung sesuai target pasar) − λ×kompetisi (z kepadatan coffee shop) + 0,5×porsi kawasan potensial − 0,25×selisih segmen harga",
+      rumus_skor_kecamatan: "permintaan (rata-rata berbobot z-score fitur pendukung sesuai target pasar) − λ×kompetisi (z kepadatan coffee shop) + 0,5×porsi kawasan peluang − 0,25×selisih segmen harga",
     },
     preferensi_pengguna: {
       target_pasar_bobot_0_sampai_3: Object.fromEntries(Object.entries(pref.bobot).map(([k, v]) => [TARGET_PASAR[k], v])),

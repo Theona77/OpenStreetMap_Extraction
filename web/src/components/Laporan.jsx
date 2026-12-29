@@ -81,7 +81,7 @@ export default function Laporan({ data, pref, ranking, konteks, aiAktif, onTutup
                   <b>Kec. {k.kecamatan}</b> (skor {fmt(k.skor, 2)})
                   <div>{k.alasan}</div>
                   <div className="abu">
-                    Kawasan potensial {fmt(k[`pct_${pref.alg}`]?.potensial ?? 0)}% · {k.n_coffee_shop} coffee shop terdata ·
+                    Kawasan peluang {fmt(k[`pct_${pref.alg}`]?.potensial ?? 0)}% · {k.n_coffee_shop} coffee shop terdata ·
                     modal ±{jutaan(k.finansial.modal_awal)} · balik modal {k.finansial.bep_bulan ? `±${fmt(k.finansial.bep_bulan, 1)} bulan` : "tidak tercapai"}
                   </div>
                   {k[`sel_terbaik_${pref.alg}`]?.length > 0 && (

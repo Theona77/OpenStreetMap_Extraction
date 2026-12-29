@@ -1,5 +1,5 @@
 {
- "dibuat": "2026-12-29T15:50:31+00:00",
+ "dibuat": "2026-12-29T18:30:44+00:00",
  "versi_dataset": "v4",
  "sumber": {
   "coffee_shop": "Dataset v4 (578 coffee shop; Disbudpar Kota Bandung + OSM, snapshot 2026-12-03 08:46:37+00:00)",
@@ -459,6 +459,35 @@
    "Bojongloa Kaler": 5
   }
  },
+ "top_peluang": {
+  "n": 50,
+  "skor_min": 1.37,
+  "skor_max": 2.411,
+  "per_kawasan_km": {
+   "Kawasan peluang": 49,
+   "Kawasan jenuh / persaingan tinggi": 1
+  },
+  "pendukung_negatif": 0,
+  "coffee_shop_di_sel": 0,
+  "kecamatan": {
+   "Kiaracondong": 15,
+   "Bojongloa Kidul": 6,
+   "Sukasari": 6,
+   "Buahbatu": 6,
+   "Bojongloa Kaler": 5,
+   "Batununggal": 4,
+   "Rancasari": 3,
+   "Andir": 2,
+   "Arcamanik": 2,
+   "Cicendo": 1
+  }
+ },
+ "nama_kawasan": {
+  "potensial": "Kawasan peluang",
+  "kompetitif": "Kawasan jenuh / persaingan tinggi",
+  "rendah": "Kawasan belum berkembang",
+  "noise": "Tidak terklasifikasi (noise)"
+ },
  "keputusan": {
   "algoritma_utama": "K-Means",
   "alasan": [
@@ -466,13 +495,13 @@
    "HDBSCAN terpilih: 3 cluster, noise 22.3%, cluster terbesar 61.7% sel. K-Means k=3: 3 cluster, 0% noise, cluster terbesar 44.4%.",
    "Silhouette: K-Means 0.286 vs HDBSCAN -0.010 (tanpa noise) / -0.062 (noise ikut dihitung).",
    "Stabilitas bootstrap ARI: K-Means 0.964 vs HDBSCAN 0.806. Antar-seed K-Means rata-rata 0.993; antar-parameter tetangga HDBSCAN median 1.000 (8% pasangan ARI < 0,5).",
-   "k = 2 memiliki silhouette tertinggi (0.368) tetapi hanya memisahkan pusat ramai (median kde_supply 4.8/km², kantor terdekat 225 m) dari pinggiran (kde_supply 0.2/km², kantor 607 m); potensial dan kompetitif tidak bisa dibedakan, jadi dipakai k = 3.",
+   "k = 2 memiliki silhouette tertinggi (0.368) tetapi hanya memisahkan pusat ramai (median kde_supply 4.8/km², kantor terdekat 225 m) dari pinggiran (kde_supply 0.2/km², kantor 607 m); kawasan peluang dan kawasan jenuh tidak bisa dibedakan, jadi dipakai k = 3.",
    "Kemiripan zonasi K-Means k=3 dengan dan tanpa kepadatan penduduk: ARI 0.678 (k=4: 0.451; 1 = identik). Fitur penduduk ikut membentuk zonasi, tetapi tidak dipakai di indeks pendukung.",
    "Koherensi spasial: K-Means 0.893 vs derau acak yang dihaluskan 0.819 (z = 9.1); HDBSCAN 0.976 vs 0.819 (z = 19.4); koherensi HDBSCAN terbantu karena pasangan yang melibatkan 22% sel noise tidak dihitung.",
    "AUC hold-out: K-Means 0.754 vs HDBSCAN 0.646; AUC temporal (45 sel uji): K-Means 0.780 [IK95% 0.720–0.831] vs HDBSCAN 0.675 [0.611–0.734].",
    "Varian HDBSCAN + noise→terdekat (0% noise): silhouette 0.032, ARI 0.896, AUC hold-out 0.593, AUC temporal 0.713.",
    "Baseline tanpa clustering (sel diurutkan menurut kde_supply): AUC hold-out 0.778, temporal 0.784. Jadi AUC menunjukkan cluster mencerminkan kawasan komersial yang sudah ada, bukan bukti peluang; AUC hanya dipakai untuk membandingkan algoritma.",
-   "Coffee shop baru di kawasan potensial+kompetitif: K-Means 98.4% (luas 55.4%, lift 1.78) vs HDBSCAN 16.4% (luas 11.0%, lift 1.49).",
+   "Coffee shop baru di kawasan peluang + jenuh: K-Means 98.4% (luas 55.4%, lift 1.78) vs HDBSCAN 16.4% (luas 11.0%, lift 1.49).",
    "K-Means unggul pada 8 dari 9 metrik dibanding HDBSCAN (kalah pada: z_spasial).",
    "K-Means unggul pada 6 dari 9 metrik dibanding HDBSCAN + noise→terdekat (kalah pada: z_spasial, lift_temporal)."
   ],
@@ -506,6 +535,7 @@
    {
     "cluster": 0,
     "kelas": "rendah",
+    "jenis_kawasan": "Kawasan belum berkembang",
     "n_sel": 1189,
     "n_coffee_shop": 16,
     "dist_coffee_median_m": 968.7297,
@@ -520,6 +550,7 @@
    {
     "cluster": 1,
     "kelas": "potensial",
+    "jenis_kawasan": "Kawasan peluang",
     "n_sel": 946,
     "n_coffee_shop": 70,
     "dist_coffee_median_m": 434.6334,
@@ -534,6 +565,7 @@
    {
     "cluster": 2,
     "kelas": "kompetitif",
+    "jenis_kawasan": "Kawasan jenuh / persaingan tinggi",
     "n_sel": 543,
     "n_coffee_shop": 490,
     "dist_coffee_median_m": 162.0439,
@@ -550,6 +582,7 @@
    {
     "cluster": -1,
     "kelas": "noise",
+    "jenis_kawasan": "Tidak terklasifikasi (noise)",
     "n_sel": 598,
     "n_coffee_shop": 263,
     "dist_coffee_median_m": 290.4384,
@@ -564,6 +597,7 @@
    {
     "cluster": 0,
     "kelas": "rendah",
+    "jenis_kawasan": "Kawasan belum berkembang",
     "n_sel": 1652,
     "n_coffee_shop": 297,
     "dist_coffee_median_m": 586.7658,
@@ -578,6 +612,7 @@
    {
     "cluster": 1,
     "kelas": "rendah",
+    "jenis_kawasan": "Kawasan belum berkembang",
     "n_sel": 276,
     "n_coffee_shop": 2,
     "dist_coffee_median_m": 1253.5816,
@@ -592,6 +627,7 @@
    {
     "cluster": 2,
     "kelas": "kompetitif",
+    "jenis_kawasan": "Kawasan jenuh / persaingan tinggi",
     "n_sel": 152,
     "n_coffee_shop": 14,
     "dist_coffee_median_m": 378.0003,
@@ -630,41 +666,41 @@
   "tahap": [
    {
     "tahap": "1 muat data",
-    "detik": 1.88,
+    "detik": 2.13,
     "puncak_memori_mb": 3.2
    },
    {
     "tahap": "3 pemilihan k K-Means",
-    "detik": 8.49,
+    "detik": 8.95,
     "puncak_memori_mb": 58.0
    },
    {
     "tahap": "4 grid search HDBSCAN",
-    "detik": 35.25,
+    "detik": 35.99,
     "puncak_memori_mb": 61.7
    },
    {
     "tahap": "7a evaluasi + stabilitas",
-    "detik": 6.8,
+    "detik": 6.92,
     "puncak_memori_mb": 57.9
    },
    {
     "tahap": "7b validasi eksternal",
-    "detik": 9.36,
-    "puncak_memori_mb": 2.6
+    "detik": 9.73,
+    "puncak_memori_mb": 2.7
    },
    {
     "tahap": "7c baseline AUC",
-    "detik": 5.32,
-    "puncak_memori_mb": 2.4
+    "detik": 5.4,
+    "puncak_memori_mb": 2.5
    },
    {
     "tahap": "9 simpan & ekspor",
-    "detik": 0.53,
-    "puncak_memori_mb": 7.0
+    "detik": 0.58,
+    "puncak_memori_mb": 7.4
    }
   ],
-  "total_detik": 67.63,
+  "total_detik": 69.7,
   "puncak_memori_mb": 61.7
  }
 }

@@ -85,7 +85,7 @@ export default function AnalisisPage({ data, pref, setPref, ranking, onLaporan, 
         <div className="dua-kolom">
           <div>
             <h2>Peringkat kecamatan</h2>
-            <p className="catatan">Skor = permintaan (sesuai target pasar) − λ×kompetisi + 0,5×porsi kawasan potensial{pref.segmen !== "pasar" ? " − 0,25×selisih segmen harga" : ""}. Klik baris untuk rincian.</p>
+            <p className="catatan">Skor = permintaan (sesuai target pasar) − λ×kompetisi + 0,5×porsi kawasan peluang{pref.segmen !== "pasar" ? " − 0,25×selisih segmen harga" : ""}. Klik baris untuk rincian.</p>
             <table className="data rank">
               <thead><tr><th>#</th><th>Kecamatan</th><th>Skor</th><th>Potensial</th><th>Coffee shop</th><th>Modal awal</th><th>Balik modal</th></tr></thead>
               <tbody>

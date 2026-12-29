@@ -10,7 +10,7 @@ import { SYSTEM_PROMPT } from "./prompt.js";
 
 const PORT = Number(process.env.PORT || 8787);
 const API_KEY = process.env.GEMINI_API_KEY || "";
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../dist");
 const MAKS_BODY = 300_000; // byte
 const MAKS_PESAN = 20;      // riwayat percakapan yang dikirim ke model

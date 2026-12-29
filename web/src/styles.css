@@ -167,3 +167,7 @@ table.kecil-font { font-size: 11px; } table.kecil-font td, table.kecil-font th {
 .kartu.keputusan { border-left-color: #1a9850; background: #f3faf5; }
 .kartu.keputusan ul { margin: 4px 0 6px; padding-left: 18px; }
 .kartu.keputusan li { margin: 3px 0; }
+.lencana.utama { display: block; background: #fff4c2; border-color: #c9a227; color: #5a4300; margin-top: 2px; }
+.rek-utama { margin-top: 14px; }
+.bintang-utama { color: #ffd400; font-size: 16px; line-height: 1; text-shadow: 0 0 2px #000, 0 0 1px #000; }
+.bintang-ikon { background: none; border: none; }

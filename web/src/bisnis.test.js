@@ -17,7 +17,7 @@ describe("skorKecamatan", () => {
     const tinggi = skorKecamatan(k, { ...PREFERENSI_AWAL, toleransi: "tinggi" }).skor;
     expect(tinggi - rendah).toBeCloseTo(2, 5);
   });
-  it("porsi kawasan potensial menambah skor 0,5 × porsi", () => {
+  it("porsi kawasan peluang menambah skor 0,5 × porsi", () => {
     const a = skorKecamatan(kec("A", {}), PREFERENSI_AWAL).skor;
     const b = skorKecamatan(kec("B", {}, { pct_km: { potensial: 100 } }), PREFERENSI_AWAL).skor;
     expect(b - a).toBeCloseTo(0.5, 5);

@@ -9,7 +9,7 @@ const ALUR = [
   ["KNN", "Jarak dari titik tengah sel ke kampus, mall, dan kantor terdekat (NearestNeighbors, k = 1)."],
   ["Seleksi & normalisasi fitur", "Fitur berkorelasi Spearman |ρ| > 0,8 dibuang (dist_coffee); log1p untuk fitur kde_/dist_, lalu Min-Max 0–1."],
   ["Clustering & uji coba", "K-Means (k dipilih dari silhouette) dan HDBSCAN (grid search) dibandingkan dengan metrik internal, stabilitas, sensitivitas, koherensi spasial, AUC hold-out, dan AUC temporal (notebook 04)."],
-  ["Interpretasi & website", "Cluster diberi label kawasan potensial / kompetitif / potensi rendah; kecamatan diperingkat sesuai preferensi pengguna."],
+  ["Interpretasi & website", "Cluster diberi label kawasan peluang / jenuh / belum berkembang; 50 sel dengan skor peluang tertinggi ditandai sebagai rekomendasi utama; kecamatan diperingkat sesuai preferensi pengguna."],
 ];
 
 export default function MetodePage({ meta, kecStat }) {
@@ -36,9 +36,9 @@ export default function MetodePage({ meta, kecStat }) {
       <table className="data">
         <thead><tr><th>Kawasan</th><th>Syarat (rata-rata cluster)</th></tr></thead>
         <tbody>
-          <tr><td>Potensi rendah</td><td>indeks pendukung &lt; 0 (di bawah rata-rata kota)</td></tr>
-          <tr><td>Potensial</td><td>indeks pendukung ≥ 0 dan skor peluang (pendukung − kompetisi) ≥ 0</td></tr>
-          <tr><td>Kompetitif</td><td>indeks pendukung ≥ 0 dan skor peluang &lt; 0</td></tr>
+          <tr><td>Kawasan belum berkembang</td><td>indeks pendukung &lt; 0 (di bawah rata-rata kota)</td></tr>
+          <tr><td>Kawasan peluang</td><td>indeks pendukung ≥ 0 dan skor peluang (pendukung − kompetisi) ≥ 0</td></tr>
+          <tr><td>Kawasan jenuh / persaingan tinggi</td><td>indeks pendukung ≥ 0 dan skor peluang &lt; 0</td></tr>
           <tr><td>Tidak terklasifikasi</td><td>sel noise HDBSCAN</td></tr>
         </tbody>
       </table>
@@ -101,7 +101,7 @@ export default function MetodePage({ meta, kecStat }) {
       <ul>
         <li>Hanya {fmt(meta.jumlah.coffee_shop)} coffee shop berkoordinat cukup tepat yang dihitung sebagai kompetitor; toko yang koordinatnya belum bisa dipastikan belum masuk, jadi kepadatan kompetitor bisa lebih rendah dari kenyataan.</li>
         <li>Kepadatan penduduk tersedia per kecamatan, sehingga semua sel dalam satu kecamatan memiliki nilai yang sama (batas kecamatan terlihat pada peta cluster). Karena itu penduduk tidak dipakai di indeks pendukung.</li>
-        <li>Uji AUC menunjukkan kawasan mencerminkan lokasi komersial yang sudah ada; uji ini bukan bukti bahwa kawasan potensial pasti menguntungkan.</li>
+        <li>Uji AUC menunjukkan kawasan mencerminkan lokasi komersial yang sudah ada; uji ini bukan bukti bahwa kawasan peluang pasti menguntungkan.</li>
         <li>Coffee shop di luar batas kota tidak dihitung → sel di tepi kota tampak lebih sepi kompetitor.</li>
         <li>Kelengkapan data OSM (kantor, sekolah) bervariasi antar kawasan; semua POI keramaian diberi bobot sama.</li>
         <li>Rekomendasi menunjukkan kecocokan karakter kawasan, bukan jaminan profit (harga sewa, daya beli, dan lalu lintas pejalan kaki tidak tersedia).</li>
