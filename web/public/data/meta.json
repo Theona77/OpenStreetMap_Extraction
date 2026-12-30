@@ -1,0 +1,706 @@
+{
+ "dibuat": "2026-12-29T18:30:44+00:00",
+ "versi_dataset": "v4",
+ "sumber": {
+  "coffee_shop": "Dataset v4 (578 coffee shop; Disbudpar Kota Bandung + OSM, snapshot 2026-12-03 08:46:37+00:00)",
+  "poi_keramaian": "OpenStreetMap (kampus, sekolah, kantor, mall, stasiun) via OSMnx, notebook 03",
+  "penduduk": "Kepadatan penduduk per kecamatan, Disdukcapil Kota Bandung 2025",
+  "batas_wilayah": "OpenStreetMap relation 13290062 (Kota Bandung) + batas kecamatan"
+ },
+ "parameter": {
+  "grid_m": 250,
+  "luas_sel_km2": 0.0625,
+  "bandwidth_m": 400,
+  "fitur": [
+   "kde_supply_norm",
+   "kde_demand_norm",
+   "dist_campus_norm",
+   "dist_mall_norm",
+   "dist_office_norm",
+   "population_density_norm"
+  ],
+  "fitur_dibuang": {
+   "dist_coffee": "korelasi Spearman −0,93 dengan kde_supply"
+  },
+  "f_pendukung": {
+   "kde_demand": 1,
+   "dist_campus": -1,
+   "dist_mall": -1,
+   "dist_office": -1
+  },
+  "f_kompetisi": "kde_supply",
+  "kmeans": {
+   "n_clusters": 3
+  },
+  "hdbscan": {
+   "min_cluster_size": 100,
+   "min_samples": 1,
+   "cluster_selection_method": "eom"
+  },
+  "hdbscan_tingkat_aturan": 1,
+  "hdbscan_grid": {
+   "min_cluster_size": [
+    10,
+    15,
+    20,
+    25,
+    30,
+    40,
+    50,
+    60,
+    75,
+    100,
+    125,
+    150,
+    200
+   ],
+   "min_samples": [
+    1,
+    2,
+    5,
+    10,
+    15,
+    20,
+    30
+   ],
+   "metode": [
+    "eom",
+    "leaf"
+   ],
+   "n_konfigurasi": 182
+  }
+ },
+ "jumlah": {
+  "sel": 2678,
+  "coffee_shop": 578,
+  "coffee_shop_di_grid": 576,
+  "poi_mentah": 1404,
+  "poi_setelah_digabung": 1301,
+  "poi": {
+   "kantor": 605,
+   "sekolah": 539,
+   "kampus": 106,
+   "belanja": 43,
+   "stasiun": 8
+  },
+  "coffee_shop_baru_2023_2024": 123
+ },
+ "evaluasi": [
+  {
+   "algoritma": "K-Means",
+   "parameter": "{\"n_clusters\": 3}",
+   "n_cluster": 3,
+   "noise_pct": 0.0,
+   "cluster_terbesar_pct": 44.3988,
+   "silhouette": 0.2855,
+   "davies_bouldin": 1.2807,
+   "calinski_harabasz": 1594.4045,
+   "silhouette_noise_ikut": 0.2855,
+   "tetangga_sama_label": 0.8931,
+   "koherensi_null": 0.8192,
+   "z_spasial": 9.0939,
+   "ARI_mean": 0.9643,
+   "ARI_std": 0.0186,
+   "AUC_holdout": 0.7536,
+   "AUC_holdout_std": 0.0255,
+   "AUC_temporal": 0.7803,
+   "AUC_temporal_ci_lo": 0.7198,
+   "AUC_temporal_ci_hi": 0.8305,
+   "n_baru": 123,
+   "n_sel_uji": 45,
+   "pct_baru_di_potensial_kompetitif": 98.3607,
+   "pct_luas_potensial_kompetitif": 55.3771,
+   "lift_temporal": 1.7762,
+   "pct_baru_di_noise": 0.0
+  },
+  {
+   "algoritma": "HDBSCAN",
+   "parameter": "{\"min_cluster_size\": 100, \"min_samples\": 1, \"cluster_selection_method\": \"eom\"}",
+   "n_cluster": 3,
+   "noise_pct": 22.3301,
+   "cluster_terbesar_pct": 61.6878,
+   "silhouette": -0.0098,
+   "davies_bouldin": 1.6782,
+   "calinski_harabasz": 160.9795,
+   "silhouette_noise_ikut": -0.0621,
+   "tetangga_sama_label": 0.9764,
+   "koherensi_null": 0.8192,
+   "z_spasial": 19.3608,
+   "ARI_mean": 0.8065,
+   "ARI_std": 0.0433,
+   "AUC_holdout": 0.6455,
+   "AUC_holdout_std": 0.0581,
+   "AUC_temporal": 0.6751,
+   "AUC_temporal_ci_lo": 0.6111,
+   "AUC_temporal_ci_hi": 0.7341,
+   "n_baru": 123,
+   "n_sel_uji": 45,
+   "pct_baru_di_potensial_kompetitif": 16.3934,
+   "pct_luas_potensial_kompetitif": 11.0157,
+   "lift_temporal": 1.4882,
+   "pct_baru_di_noise": 76.2295
+  },
+  {
+   "algoritma": "HDBSCAN + noise→terdekat",
+   "parameter": "{\"min_cluster_size\": 100, \"min_samples\": 1, \"cluster_selection_method\": \"eom\"}",
+   "n_cluster": 3,
+   "noise_pct": 0.0,
+   "cluster_terbesar_pct": 70.0896,
+   "silhouette": 0.0315,
+   "davies_bouldin": 1.7997,
+   "calinski_harabasz": 293.9066,
+   "silhouette_noise_ikut": 0.0315,
+   "tetangga_sama_label": 0.9281,
+   "koherensi_null": 0.8192,
+   "z_spasial": 13.4113,
+   "ARI_mean": 0.896,
+   "ARI_std": 0.0482,
+   "AUC_holdout": 0.5932,
+   "AUC_holdout_std": 0.0624,
+   "AUC_temporal": 0.7134,
+   "AUC_temporal_ci_lo": 0.63,
+   "AUC_temporal_ci_hi": 0.7895,
+   "n_baru": 123,
+   "n_sel_uji": 45,
+   "pct_baru_di_potensial_kompetitif": 86.0656,
+   "pct_luas_potensial_kompetitif": 32.7483,
+   "lift_temporal": 2.6281,
+   "pct_baru_di_noise": 0.0
+  }
+ ],
+ "pemilihan_k": [
+  {
+   "k": 2,
+   "inertia": 317.2556,
+   "silhouette": 0.3677,
+   "davies_bouldin": 1.0959,
+   "calinski_harabasz": 1986.3433,
+   "cluster_terkecil": 1107,
+   "ARI_bootstrap": 0.9814
+  },
+  {
+   "k": 3,
+   "inertia": 252.1579,
+   "silhouette": 0.2855,
+   "davies_bouldin": 1.2807,
+   "calinski_harabasz": 1594.4045,
+   "cluster_terkecil": 543,
+   "ARI_bootstrap": 0.9615
+  },
+  {
+   "k": 4,
+   "inertia": 218.436,
+   "silhouette": 0.2443,
+   "davies_bouldin": 1.3498,
+   "calinski_harabasz": 1364.1693,
+   "cluster_terkecil": 497,
+   "ARI_bootstrap": 0.8944
+  },
+  {
+   "k": 5,
+   "inertia": 198.5912,
+   "silhouette": 0.2123,
+   "davies_bouldin": 1.4448,
+   "calinski_harabasz": 1191.7318,
+   "cluster_terkecil": 376,
+   "ARI_bootstrap": 0.9359
+  },
+  {
+   "k": 6,
+   "inertia": 183.6117,
+   "silhouette": 0.206,
+   "davies_bouldin": 1.438,
+   "calinski_harabasz": 1074.371,
+   "cluster_terkecil": 344,
+   "ARI_bootstrap": 0.8571
+  },
+  {
+   "k": 7,
+   "inertia": 169.4765,
+   "silhouette": 0.2186,
+   "davies_bouldin": 1.3527,
+   "calinski_harabasz": 1006.7524,
+   "cluster_terkecil": 50,
+   "ARI_bootstrap": 0.9173
+  },
+  {
+   "k": 8,
+   "inertia": 160.2881,
+   "silhouette": 0.2142,
+   "davies_bouldin": 1.2991,
+   "calinski_harabasz": 933.9204,
+   "cluster_terkecil": 50,
+   "ARI_bootstrap": 0.6744
+  },
+  {
+   "k": 9,
+   "inertia": 151.8661,
+   "silhouette": 0.2057,
+   "davies_bouldin": 1.4029,
+   "calinski_harabasz": 880.673,
+   "cluster_terkecil": 50,
+   "ARI_bootstrap": 0.7485
+  },
+  {
+   "k": 10,
+   "inertia": 144.2674,
+   "silhouette": 0.2106,
+   "davies_bouldin": 1.3859,
+   "calinski_harabasz": 839.3683,
+   "cluster_terkecil": 50,
+   "ARI_bootstrap": 0.7542
+  }
+ ],
+ "gridsearch_hdbscan": {
+  "per_tingkat": {
+   "1": 4,
+   "2": 5,
+   "3": 167,
+   "4": 6
+  },
+  "teratas": [
+   {
+    "min_cluster_size": 100,
+    "min_samples": 1,
+    "metode": "eom",
+    "n_cluster": 3,
+    "noise_pct": 22.3301,
+    "cluster_terbesar_pct": 61.6878,
+    "silhouette": -0.0098,
+    "davies_bouldin": 1.6782,
+    "calinski_harabasz": 160.9795,
+    "silhouette_noise_ikut": -0.0621,
+    "tingkat": 1
+   },
+   {
+    "min_cluster_size": 100,
+    "min_samples": 2,
+    "metode": "eom",
+    "n_cluster": 3,
+    "noise_pct": 22.3301,
+    "cluster_terbesar_pct": 61.6878,
+    "silhouette": -0.0098,
+    "davies_bouldin": 1.6782,
+    "calinski_harabasz": 160.9795,
+    "silhouette_noise_ikut": -0.0621,
+    "tingkat": 1
+   },
+   {
+    "min_cluster_size": 125,
+    "min_samples": 1,
+    "metode": "eom",
+    "n_cluster": 3,
+    "noise_pct": 22.3301,
+    "cluster_terbesar_pct": 61.6878,
+    "silhouette": -0.0098,
+    "davies_bouldin": 1.6782,
+    "calinski_harabasz": 160.9795,
+    "silhouette_noise_ikut": -0.0621,
+    "tingkat": 1
+   },
+   {
+    "min_cluster_size": 125,
+    "min_samples": 2,
+    "metode": "eom",
+    "n_cluster": 3,
+    "noise_pct": 22.3301,
+    "cluster_terbesar_pct": 61.6878,
+    "silhouette": -0.0098,
+    "davies_bouldin": 1.6782,
+    "calinski_harabasz": 160.9795,
+    "silhouette_noise_ikut": -0.0621,
+    "tingkat": 1
+   },
+   {
+    "min_cluster_size": 60,
+    "min_samples": 1,
+    "metode": "eom",
+    "n_cluster": 4,
+    "noise_pct": 33.7192,
+    "cluster_terbesar_pct": 46.938,
+    "silhouette": 0.1395,
+    "davies_bouldin": 1.3862,
+    "calinski_harabasz": 364.6086,
+    "silhouette_noise_ikut": -0.0218,
+    "tingkat": 2
+   },
+   {
+    "min_cluster_size": 60,
+    "min_samples": 2,
+    "metode": "eom",
+    "n_cluster": 4,
+    "noise_pct": 33.7192,
+    "cluster_terbesar_pct": 46.938,
+    "silhouette": 0.1395,
+    "davies_bouldin": 1.3862,
+    "calinski_harabasz": 364.6086,
+    "silhouette_noise_ikut": -0.0218,
+    "tingkat": 2
+   },
+   {
+    "min_cluster_size": 75,
+    "min_samples": 1,
+    "metode": "eom",
+    "n_cluster": 4,
+    "noise_pct": 33.7192,
+    "cluster_terbesar_pct": 46.938,
+    "silhouette": 0.1395,
+    "davies_bouldin": 1.3862,
+    "calinski_harabasz": 364.6086,
+    "silhouette_noise_ikut": -0.0218,
+    "tingkat": 2
+   },
+   {
+    "min_cluster_size": 75,
+    "min_samples": 2,
+    "metode": "eom",
+    "n_cluster": 4,
+    "noise_pct": 33.7192,
+    "cluster_terbesar_pct": 46.938,
+    "silhouette": 0.1395,
+    "davies_bouldin": 1.3862,
+    "calinski_harabasz": 364.6086,
+    "silhouette_noise_ikut": -0.0218,
+    "tingkat": 2
+   },
+   {
+    "min_cluster_size": 60,
+    "min_samples": 5,
+    "metode": "eom",
+    "n_cluster": 3,
+    "noise_pct": 38.2001,
+    "cluster_terbesar_pct": 50.2987,
+    "silhouette": 0.0221,
+    "davies_bouldin": 1.579,
+    "calinski_harabasz": 128.8859,
+    "silhouette_noise_ikut": -0.0775,
+    "tingkat": 2
+   },
+   {
+    "min_cluster_size": 15,
+    "min_samples": 30,
+    "metode": "leaf",
+    "n_cluster": 6,
+    "noise_pct": 89.4698,
+    "cluster_terbesar_pct": 2.7633,
+    "silhouette": 0.5486,
+    "davies_bouldin": 0.6474,
+    "calinski_harabasz": 657.0551,
+    "silhouette_noise_ikut": -0.2726,
+    "tingkat": 3
+   }
+  ],
+  "pct_noise_le_30": 30.76923076923077,
+  "pct_cluster_terbesar_gt_80": 26.373626373626376
+ },
+ "sensitivitas": {
+  "kmeans_ari_antar_seed_mean": 0.9928183923240373,
+  "kmeans_ari_antar_seed_min": 0.9655165494031458,
+  "hdbscan_ari_parameter_tetangga_median": 1.0,
+  "hdbscan_ari_parameter_tetangga_min": -0.03156102367149024,
+  "hdbscan_pct_pasangan_ari_kurang_05": 8.333333333333332,
+  "hdbscan_n_cluster_min": 0,
+  "hdbscan_n_cluster_max": 76,
+  "hdbscan_noise_min_pct": 0.037341299477222645,
+  "hdbscan_noise_max_pct": 100.0,
+  "kmeans_k3_ari_tanpa_penduduk": 0.6777319039366293,
+  "kmeans_k4_ari_tanpa_penduduk": 0.4505193975947362
+ },
+ "baseline_auc": [
+  {
+   "baseline": "Baseline kde_supply (tanpa clustering)",
+   "AUC_holdout": 0.7779,
+   "AUC_temporal": 0.7839,
+   "AUC_temporal_ci_lo": 0.7117,
+   "AUC_temporal_ci_hi": 0.8446
+  },
+  {
+   "baseline": "Baseline kde_demand (tanpa clustering)",
+   "AUC_holdout": 0.7504,
+   "AUC_temporal": 0.7614,
+   "AUC_temporal_ci_lo": 0.6791,
+   "AUC_temporal_ci_hi": 0.8264
+  }
+ ],
+ "profil_k2": [
+  {
+   "kelompok": "pinggiran",
+   "n_sel": 1571,
+   "kde_supply": 0.1715,
+   "kde_demand": 2.475,
+   "dist_office": 606.5595,
+   "dist_campus": 1496.2341,
+   "population_density": 13747.0
+  },
+  {
+   "kelompok": "pusat ramai",
+   "n_sel": 1107,
+   "kde_supply": 4.7545,
+   "kde_demand": 11.8857,
+   "dist_office": 225.1695,
+   "dist_campus": 541.6327,
+   "population_density": 16108.0
+  }
+ ],
+ "ari_k2_k3": 0.4598864818569051,
+ "dominasi_top50": {
+  "dengan_penduduk": {
+   "Bojongloa Kaler": 29,
+   "Kiaracondong": 13,
+   "Andir": 3,
+   "Batununggal": 3,
+   "Bojongloa Kidul": 2
+  },
+  "tanpa_penduduk": {
+   "Kiaracondong": 15,
+   "Bojongloa Kidul": 6,
+   "Sukasari": 6,
+   "Buahbatu": 6,
+   "Bojongloa Kaler": 5
+  }
+ },
+ "top_peluang": {
+  "n": 50,
+  "skor_min": 1.37,
+  "skor_max": 2.411,
+  "per_kawasan_km": {
+   "Kawasan peluang": 49,
+   "Kawasan jenuh / persaingan tinggi": 1
+  },
+  "pendukung_negatif": 0,
+  "coffee_shop_di_sel": 0,
+  "kecamatan": {
+   "Kiaracondong": 15,
+   "Bojongloa Kidul": 6,
+   "Sukasari": 6,
+   "Buahbatu": 6,
+   "Bojongloa Kaler": 5,
+   "Batununggal": 4,
+   "Rancasari": 3,
+   "Andir": 2,
+   "Arcamanik": 2,
+   "Cicendo": 1
+  }
+ },
+ "nama_kawasan": {
+  "potensial": "Kawasan peluang",
+  "kompetitif": "Kawasan jenuh / persaingan tinggi",
+  "rendah": "Kawasan belum berkembang",
+  "noise": "Tidak terklasifikasi (noise)"
+ },
+ "keputusan": {
+  "algoritma_utama": "K-Means",
+  "alasan": [
+   "Dari 182 konfigurasi HDBSCAN, 4 yang memenuhi syarat ≥3 cluster, noise ≤30%, dan cluster terbesar ≤80% (konfigurasi wakil berasal dari tingkat aturan 1).",
+   "HDBSCAN terpilih: 3 cluster, noise 22.3%, cluster terbesar 61.7% sel. K-Means k=3: 3 cluster, 0% noise, cluster terbesar 44.4%.",
+   "Silhouette: K-Means 0.286 vs HDBSCAN -0.010 (tanpa noise) / -0.062 (noise ikut dihitung).",
+   "Stabilitas bootstrap ARI: K-Means 0.964 vs HDBSCAN 0.806. Antar-seed K-Means rata-rata 0.993; antar-parameter tetangga HDBSCAN median 1.000 (8% pasangan ARI < 0,5).",
+   "k = 2 memiliki silhouette tertinggi (0.368) tetapi hanya memisahkan pusat ramai (median kde_supply 4.8/km², kantor terdekat 225 m) dari pinggiran (kde_supply 0.2/km², kantor 607 m); kawasan peluang dan kawasan jenuh tidak bisa dibedakan, jadi dipakai k = 3.",
+   "Kemiripan zonasi K-Means k=3 dengan dan tanpa kepadatan penduduk: ARI 0.678 (k=4: 0.451; 1 = identik). Fitur penduduk ikut membentuk zonasi, tetapi tidak dipakai di indeks pendukung.",
+   "Koherensi spasial: K-Means 0.893 vs derau acak yang dihaluskan 0.819 (z = 9.1); HDBSCAN 0.976 vs 0.819 (z = 19.4); koherensi HDBSCAN terbantu karena pasangan yang melibatkan 22% sel noise tidak dihitung.",
+   "AUC hold-out: K-Means 0.754 vs HDBSCAN 0.646; AUC temporal (45 sel uji): K-Means 0.780 [IK95% 0.720–0.831] vs HDBSCAN 0.675 [0.611–0.734].",
+   "Varian HDBSCAN + noise→terdekat (0% noise): silhouette 0.032, ARI 0.896, AUC hold-out 0.593, AUC temporal 0.713.",
+   "Baseline tanpa clustering (sel diurutkan menurut kde_supply): AUC hold-out 0.778, temporal 0.784. Jadi AUC menunjukkan cluster mencerminkan kawasan komersial yang sudah ada, bukan bukti peluang; AUC hanya dipakai untuk membandingkan algoritma.",
+   "Coffee shop baru di kawasan peluang + jenuh: K-Means 98.4% (luas 55.4%, lift 1.78) vs HDBSCAN 16.4% (luas 11.0%, lift 1.49).",
+   "K-Means unggul pada 8 dari 9 metrik dibanding HDBSCAN (kalah pada: z_spasial).",
+   "K-Means unggul pada 6 dari 9 metrik dibanding HDBSCAN + noise→terdekat (kalah pada: z_spasial, lift_temporal)."
+  ],
+  "menang_per_metrik": {
+   "HDBSCAN": {
+    "noise_pct": "K-Means",
+    "silhouette_noise_ikut": "K-Means",
+    "davies_bouldin": "K-Means",
+    "calinski_harabasz": "K-Means",
+    "z_spasial": "HDBSCAN",
+    "ARI_mean": "K-Means",
+    "AUC_holdout": "K-Means",
+    "AUC_temporal": "K-Means",
+    "lift_temporal": "K-Means"
+   },
+   "HDBSCAN + noise→terdekat": {
+    "noise_pct": "seri",
+    "silhouette_noise_ikut": "K-Means",
+    "davies_bouldin": "K-Means",
+    "calinski_harabasz": "K-Means",
+    "z_spasial": "HDBSCAN + noise→terdekat",
+    "ARI_mean": "K-Means",
+    "AUC_holdout": "K-Means",
+    "AUC_temporal": "K-Means",
+    "lift_temporal": "HDBSCAN + noise→terdekat"
+   }
+  }
+ },
+ "profil": {
+  "K-Means": [
+   {
+    "cluster": 0,
+    "kelas": "rendah",
+    "jenis_kawasan": "Kawasan belum berkembang",
+    "n_sel": 1189,
+    "n_coffee_shop": 16,
+    "dist_coffee_median_m": 968.7297,
+    "population_density_median": 12719.0,
+    "kde_demand_median": 1.8769,
+    "z_pendukung": -0.7024,
+    "z_kompetisi": -0.7189,
+    "skor_peluang": 0.0165,
+    "kecamatan_utama": "Gedebage, Rancasari, Cibiru",
+    "luas_km2": 74.3125
+   },
+   {
+    "cluster": 1,
+    "kelas": "potensial",
+    "jenis_kawasan": "Kawasan peluang",
+    "n_sel": 946,
+    "n_coffee_shop": 70,
+    "dist_coffee_median_m": 434.6334,
+    "population_density_median": 20121.0,
+    "kde_demand_median": 7.0734,
+    "z_pendukung": 0.3236,
+    "z_kompetisi": -0.0242,
+    "skor_peluang": 0.3478,
+    "kecamatan_utama": "Kiaracondong, Sukasari, Batununggal",
+    "luas_km2": 59.125
+   },
+   {
+    "cluster": 2,
+    "kelas": "kompetitif",
+    "jenis_kawasan": "Kawasan jenuh / persaingan tinggi",
+    "n_sel": 543,
+    "n_coffee_shop": 490,
+    "dist_coffee_median_m": 162.0439,
+    "population_density_median": 14313.0,
+    "kde_demand_median": 17.5667,
+    "z_pendukung": 0.9741,
+    "z_kompetisi": 1.6163,
+    "skor_peluang": -0.6422,
+    "kecamatan_utama": "Coblong, Lengkong, Sumur Bandung",
+    "luas_km2": 33.9375
+   }
+  ],
+  "HDBSCAN": [
+   {
+    "cluster": -1,
+    "kelas": "noise",
+    "jenis_kawasan": "Tidak terklasifikasi (noise)",
+    "n_sel": 598,
+    "n_coffee_shop": 263,
+    "dist_coffee_median_m": 290.4384,
+    "population_density_median": 21854.0,
+    "kde_demand_median": 11.2839,
+    "z_pendukung": 0.7108,
+    "z_kompetisi": 0.5275,
+    "skor_peluang": 0.1833,
+    "kecamatan_utama": "Andir, Regol, Bojongloa Kaler",
+    "luas_km2": 37.375
+   },
+   {
+    "cluster": 0,
+    "kelas": "rendah",
+    "jenis_kawasan": "Kawasan belum berkembang",
+    "n_sel": 1652,
+    "n_coffee_shop": 297,
+    "dist_coffee_median_m": 586.7658,
+    "population_density_median": 12596.0,
+    "kde_demand_median": 3.6607,
+    "z_pendukung": -0.1818,
+    "z_kompetisi": -0.0868,
+    "skor_peluang": -0.0949,
+    "kecamatan_utama": "Gedebage, Arcamanik, Cidadap",
+    "luas_km2": 103.25
+   },
+   {
+    "cluster": 1,
+    "kelas": "rendah",
+    "jenis_kawasan": "Kawasan belum berkembang",
+    "n_sel": 276,
+    "n_coffee_shop": 2,
+    "dist_coffee_median_m": 1253.5816,
+    "population_density_median": 21593.0,
+    "kde_demand_median": 2.0699,
+    "z_pendukung": -0.602,
+    "z_kompetisi": -0.8378,
+    "skor_peluang": 0.2358,
+    "kecamatan_utama": "Bandung Kulon, Babakan Ciparay, Kiaracondong",
+    "luas_km2": 17.25
+   },
+   {
+    "cluster": 2,
+    "kelas": "kompetitif",
+    "jenis_kawasan": "Kawasan jenuh / persaingan tinggi",
+    "n_sel": 152,
+    "n_coffee_shop": 14,
+    "dist_coffee_median_m": 378.0003,
+    "population_density_median": 24439.0,
+    "kde_demand_median": 6.3679,
+    "z_pendukung": 0.2726,
+    "z_kompetisi": 0.3899,
+    "skor_peluang": -0.1173,
+    "kecamatan_utama": "Sukajadi, Batununggal, Antapani",
+    "luas_km2": 9.5
+   }
+  ]
+ },
+ "kesepakatan": [
+  {
+   "K-Means": "kompetitif",
+   "kompetitif": 2,
+   "noise": 219,
+   "rendah": 322
+  },
+  {
+   "K-Means": "potensial",
+   "kompetitif": 150,
+   "noise": 350,
+   "rendah": 446
+  },
+  {
+   "K-Means": "rendah",
+   "kompetitif": 0,
+   "noise": 29,
+   "rendah": 1160
+  }
+ ],
+ "benchmark": {
+  "python": "3.12.14",
+  "tahap": [
+   {
+    "tahap": "1 muat data",
+    "detik": 2.13,
+    "puncak_memori_mb": 3.2
+   },
+   {
+    "tahap": "3 pemilihan k K-Means",
+    "detik": 8.95,
+    "puncak_memori_mb": 58.0
+   },
+   {
+    "tahap": "4 grid search HDBSCAN",
+    "detik": 35.99,
+    "puncak_memori_mb": 61.7
+   },
+   {
+    "tahap": "7a evaluasi + stabilitas",
+    "detik": 6.92,
+    "puncak_memori_mb": 57.9
+   },
+   {
+    "tahap": "7b validasi eksternal",
+    "detik": 9.73,
+    "puncak_memori_mb": 2.7
+   },
+   {
+    "tahap": "7c baseline AUC",
+    "detik": 5.4,
+    "puncak_memori_mb": 2.5
+   },
+   {
+    "tahap": "9 simpan & ekspor",
+    "detik": 0.58,
+    "puncak_memori_mb": 7.4
+   }
+  ],
+  "total_detik": 69.7,
+  "puncak_memori_mb": 61.7
+ }
+}

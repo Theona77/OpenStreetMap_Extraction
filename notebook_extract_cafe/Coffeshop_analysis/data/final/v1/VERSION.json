@@ -1,0 +1,27 @@
+{
+  "versi": "v1",
+  "dibekukan": "2026-12-03T12:25:26+00:00",
+  "snapshot_osm": "2026-12-03 08:46:37+00:00",
+  "n_titik": 699,
+  "kategori_final": [
+    "kopi_hybrid",
+    "kopi_utama"
+  ],
+  "presisi_ok": [
+    "bangunan",
+    "gedung",
+    "jalan_pendek",
+    "manual",
+    "poi",
+    "poi_dekat_alamat"
+  ],
+  "catatan": "Sebelum review koordinat manual; dipakai untuk eksperimen awal.",
+  "sha256": {
+    "batas_kota_bandung.geojson": "54bfe055325fbd14",
+    "coffeeshop_bandung.csv": "c34c45d39ce49b49",
+    "coffeeshop_bandung.geojson": "87db5386d376566a",
+    "coffeeshop_bandung_semua.csv": "d8eaa503bd53b060",
+    "kecamatan_kota_bandung.geojson": "40ea94222cfdddb4",
+    "metadata.json": "f390203e1c4dd3f5"
+  }
+}

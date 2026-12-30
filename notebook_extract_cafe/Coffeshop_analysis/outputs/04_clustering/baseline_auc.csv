@@ -1,0 +1,3 @@
+,AUC_holdout,AUC_temporal,AUC_temporal_ci_lo,AUC_temporal_ci_hi
+Baseline kde_supply (tanpa clustering),0.7778622740576953,0.7839473351057096,0.7116530191646998,0.8445596027957852
+Baseline kde_demand (tanpa clustering),0.7503722165322201,0.7614043971810777,0.6791153299934506,0.8263544253117988

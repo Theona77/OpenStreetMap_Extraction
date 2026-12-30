@@ -1,0 +1,5 @@
+cluster,kelas,jenis_kawasan,n_sel,n_coffee_shop,dist_coffee_median_m,population_density_median,kde_demand_median,z_pendukung,z_kompetisi,skor_peluang,kecamatan_utama,luas_km2
+-1,noise,Tidak terklasifikasi (noise),598,263,290.4384145201135,21854.0,11.283867654616634,0.7107522744771415,0.5275008840846308,0.1832513903925107,"Andir, Regol, Bojongloa Kaler",37.375
+0,rendah,Kawasan belum berkembang,1652,297,586.7658223038143,12596.0,3.660730954334804,-0.1817841963439765,-0.08684745970080349,-0.09493673664317302,"Gedebage, Arcamanik, Cidadap",103.25
+1,rendah,Kawasan belum berkembang,276,2,1253.5815804525864,21593.0,2.069878189612862,-0.6020089095933986,-0.8378003653311265,0.23579145573772786,"Bandung Kulon, Babakan Ciparay, Kiaracondong",17.25
+2,kompetitif,Kawasan jenuh / persaingan tinggi,152,14,378.0003260873134,24439.0,6.367882652408904,0.2725795478335366,0.3898643129901906,-0.11728476515665394,"Sukajadi, Batununggal, Antapani",9.5

@@ -1,0 +1,2 @@
+# Frozen datasets are verified by SHA-256 (VERSION.json), so Git must not change their line endings.
+notebook_extract_cafe/Coffeshop_analysis/data/final/** -text
